@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-12-07T17:14:01.975522+00:00",
+  "source": "https://developer.nvidia.com/ERR_NVGPUCTRPERM",
+  "documentation_observation": "NVIDIA documents sudo or CAP_SYS_ADMIN for performance-counter access on this driver generation; do not change global driver setting.",
+  "driver": "550.163.01",
+  "observed_restriction": "RmProfilingAdminOnly: 1",
+  "execution_gate": "endurance and strict-output sessions finished; no GPU compute process",
+  "probe_sha256": "b55b4ab9a5b3cb6d1c2c40103ff588426d679e78c0982d2743e7405420f70565",
+  "launcher_sha256": "ac47d18fbe9612daf2897a03edda59425b3d71df47d606e327db6692c7e8fe85",
+  "scope": "idle read-only DCGM fields; does not qualify load measurements or production exporter"
+}

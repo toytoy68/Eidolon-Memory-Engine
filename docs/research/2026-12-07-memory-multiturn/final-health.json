@@ -1,0 +1,243 @@
+{
+  "captured_utc": "2026-12-07T17:28:04.923082+00:00",
+  "hostname": "eidolon-os",
+  "services": {
+    "eidolon-core-api.service": {
+      "state": "active",
+      "returncode": 0
+    },
+    "eidolon-comm.service": {
+      "state": "active",
+      "returncode": 0
+    },
+    "eidolon-darme.service": {
+      "state": "active",
+      "returncode": 0
+    },
+    "eidolon-memory-tunnel.service": {
+      "state": "active",
+      "returncode": 0
+    },
+    "ollama.service": {
+      "state": "active",
+      "returncode": 0
+    },
+    "eidolon-hwmon.service": {
+      "state": "active",
+      "returncode": 0
+    },
+    "eidolon-shelly.service": {
+      "state": "active",
+      "returncode": 0
+    }
+  },
+  "test_ports": {
+    "18084": {
+      "listening": false
+    },
+    "18085": {
+      "listening": false
+    }
+  },
+  "sessions": {
+    "endurance-v5-mixed": {
+      "guard_trips": [],
+      "requests": 802,
+      "gpu_max_c": [
+        34,
+        31
+      ],
+      "hbm_max_c": [
+        34.0,
+        34.0
+      ],
+      "cpu_max_c": 40.0
+    },
+    "history-mtp0": {
+      "guard_trips": [],
+      "requests": 25,
+      "gpu_max_c": [
+        30,
+        28
+      ],
+      "hbm_max_c": [
+        30.0,
+        30.0
+      ],
+      "cpu_max_c": 38.5
+    },
+    "history-mtp2": {
+      "guard_trips": [],
+      "requests": 25,
+      "gpu_max_c": [
+        31,
+        29
+      ],
+      "hbm_max_c": [
+        31.0,
+        31.0
+      ],
+      "cpu_max_c": 38.5
+    },
+    "state-mtp0": {
+      "guard_trips": [],
+      "requests": 25,
+      "gpu_max_c": [
+        29,
+        27
+      ],
+      "hbm_max_c": [
+        30.0,
+        29.0
+      ],
+      "cpu_max_c": 38.25
+    },
+    "state-mtp2": {
+      "guard_trips": [],
+      "requests": 25,
+      "gpu_max_c": [
+        30,
+        28
+      ],
+      "hbm_max_c": [
+        30.0,
+        31.0
+      ],
+      "cpu_max_c": 37.875
+    },
+    "strict-outputs-mtp2": {
+      "guard_trips": [],
+      "requests": 13,
+      "gpu_max_c": [
+        33,
+        31
+      ],
+      "hbm_max_c": [
+        34.0,
+        33.0
+      ],
+      "cpu_max_c": 39.125
+    },
+    "v5-history-mtp0": {
+      "guard_trips": [],
+      "requests": 33,
+      "gpu_max_c": [
+        31,
+        29
+      ],
+      "hbm_max_c": [
+        32.0,
+        31.0
+      ],
+      "cpu_max_c": 39.375
+    },
+    "v5-history-mtp2": {
+      "guard_trips": [],
+      "requests": 33,
+      "gpu_max_c": [
+        31,
+        30
+      ],
+      "hbm_max_c": [
+        32.0,
+        32.0
+      ],
+      "cpu_max_c": 37.75
+    },
+    "v5-single-mtp2": {
+      "guard_trips": [],
+      "requests": 36,
+      "gpu_max_c": [
+        31,
+        30
+      ],
+      "hbm_max_c": [
+        32.0,
+        32.0
+      ],
+      "cpu_max_c": 38.0
+    },
+    "v5-state-mtp0": {
+      "guard_trips": [],
+      "requests": 33,
+      "gpu_max_c": [
+        31,
+        29
+      ],
+      "hbm_max_c": [
+        31.0,
+        30.0
+      ],
+      "cpu_max_c": 38.75
+    },
+    "v5-state-mtp2": {
+      "guard_trips": [],
+      "requests": 33,
+      "gpu_max_c": [
+        32,
+        29
+      ],
+      "hbm_max_c": [
+        32.0,
+        32.0
+      ],
+      "cpu_max_c": 38.625
+    }
+  },
+  "sample": {
+    "epoch": 1796664485.0015182,
+    "cpu_c": 34.0,
+    "gpus": [
+      {
+        "uuid": "GPU-a7716f02-4fbb-b36c-8b0c-2ec78c75be75",
+        "gpu_c": 24,
+        "hbm_c": 25.0,
+        "vram_mib": 239.9375,
+        "power_w": 37.911,
+        "power_limit_w": 200.0,
+        "ecc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "thermal_throttle": false
+      },
+      {
+        "uuid": "GPU-c9d9173f-6303-6998-7a60-a379b9a0d60b",
+        "gpu_c": 24,
+        "hbm_c": 24.0,
+        "vram_mib": 239.9375,
+        "power_w": 38.344,
+        "power_limit_w": 200.0,
+        "ecc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "thermal_throttle": false
+      }
+    ],
+    "host_memory": {
+      "MemAvailable": 128092123136,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "meter": {
+      "epoch": 1796664485.080595,
+      "power_w": 313.5,
+      "scope": "upstream UPS, shared installation; not GPU-only or X399-only"
+    }
+  },
+  "gpu_compute_processes": {
+    "GPU-a7716f02-4fbb-b36c-8b0c-2ec78c75be75": [],
+    "GPU-c9d9173f-6303-6998-7a60-a379b9a0d60b": []
+  },
+  "new_kernel_hardware_error_lines": [],
+  "profiling_restriction": [
+    "RmProfilingAdminOnly: 1"
+  ],
+  "temporary_dcgm_dirs_remaining": [],
+  "postcheck_ok": true
+}

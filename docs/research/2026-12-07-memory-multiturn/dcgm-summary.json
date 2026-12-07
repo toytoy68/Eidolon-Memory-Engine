@@ -1,0 +1,106 @@
+{
+  "result": "advanced field watches readable with temporary administrator capability at idle",
+  "valid_reads": 10,
+  "total_reads": 10,
+  "labels": [
+    "DCGM_FI_PROF_SM_UTIL_RATIO = 1002",
+    "DCGM_FI_PROF_TENSOR_UTIL_RATIO = 1004",
+    "DCGM_FI_PROF_DRAM_UTIL_RATIO = 1005",
+    "DCGM_FI_PROF_NVLINK_TX_BYTES_PER_SECOND = 1011",
+    "DCGM_FI_PROF_NVLINK_RX_BYTES_PER_SECOND = 1012"
+  ],
+  "values": [
+    {
+      "gpu": 0,
+      "field": 1002,
+      "status": 0,
+      "raw": 0.0,
+      "value": 0.0,
+      "valid": true,
+      "timestamp_us": 1796664447001717
+    },
+    {
+      "gpu": 1,
+      "field": 1002,
+      "status": 0,
+      "raw": 0.0,
+      "value": 0.0,
+      "valid": true,
+      "timestamp_us": 1796664447001934
+    },
+    {
+      "gpu": 0,
+      "field": 1004,
+      "status": 0,
+      "raw": 0.0,
+      "value": 0.0,
+      "valid": true,
+      "timestamp_us": 1796664449030329
+    },
+    {
+      "gpu": 1,
+      "field": 1004,
+      "status": 0,
+      "raw": 0.0,
+      "value": 0.0,
+      "valid": true,
+      "timestamp_us": 1796664449031758
+    },
+    {
+      "gpu": 0,
+      "field": 1005,
+      "status": 0,
+      "raw": 1.1392495186592131e-09,
+      "value": 1.1392495186592131e-09,
+      "valid": true,
+      "timestamp_us": 1796664452058142
+    },
+    {
+      "gpu": 1,
+      "field": 1005,
+      "status": 0,
+      "raw": 0.0,
+      "value": 0.0,
+      "valid": true,
+      "timestamp_us": 1796664451058605
+    },
+    {
+      "gpu": 0,
+      "field": 1011,
+      "status": 0,
+      "raw": 0,
+      "value": 0,
+      "valid": true,
+      "timestamp_us": 1796664453085140
+    },
+    {
+      "gpu": 1,
+      "field": 1011,
+      "status": 0,
+      "raw": 0,
+      "value": 0,
+      "valid": true,
+      "timestamp_us": 1796664453085348
+    },
+    {
+      "gpu": 0,
+      "field": 1012,
+      "status": 0,
+      "raw": 0,
+      "value": 0,
+      "valid": true,
+      "timestamp_us": 1796664455111887
+    },
+    {
+      "gpu": 1,
+      "field": 1012,
+      "status": 0,
+      "raw": 0,
+      "value": 0,
+      "valid": true,
+      "timestamp_us": 1796664455112109
+    }
+  ],
+  "first_attempt": "loader failed on noexec /run; corrected private staging to /var/tmp",
+  "limits": "no load calibration, no persistent exporter; unprivileged mode remains restricted"
+}

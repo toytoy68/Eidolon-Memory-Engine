@@ -1,0 +1,6 @@
+{
+  "first_attempt": "library loading failed before DCGM initialization",
+  "observed_mount_options": "/run rw,nosuid,nodev,noexec; /var/tmp on root rw,noatime",
+  "correction": "root-owned private TemporaryDirectory under /var/tmp; same verified packages, probe, namespaces and capability; global mount and driver restrictions unchanged",
+  "retry_sha256": "f3634ac8d35eb04211a4e7e701d7968dca9f19f6570cc75125bf408b8666770c"
+}

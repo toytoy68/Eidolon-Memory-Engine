@@ -1,0 +1,71 @@
+{
+  "profile": "endurance-v5-mixed",
+  "load_seconds": 13.01500898499944,
+  "guard_trips": [],
+  "elapsed_s": 1814.5631520748138,
+  "requests": 802,
+  "gpu_max_c": [
+    34,
+    31
+  ],
+  "hbm_max_c": [
+    34.0,
+    34.0
+  ],
+  "vram_peak_mib": [
+    13637.0625,
+    14411.0625
+  ],
+  "cpu_max_c": 40.0,
+  "sampled_inference_rss_peak_mib": 24075.765625,
+  "sampled_inference_pss_peak_mib": 24071.1640625,
+  "meter_samples": 1584,
+  "meter_max_gap_s": 2.4684832096099854,
+  "shared_wall_wh": 251.72605491152737,
+  "after": {
+    "epoch": 1796664357.540542,
+    "cpu_c": 36.125,
+    "gpus": [
+      {
+        "uuid": "GPU-a7716f02-4fbb-b36c-8b0c-2ec78c75be75",
+        "gpu_c": 29,
+        "hbm_c": 30.0,
+        "vram_mib": 239.9375,
+        "power_w": 62.011,
+        "power_limit_w": 200.0,
+        "ecc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "thermal_throttle": false
+      },
+      {
+        "uuid": "GPU-c9d9173f-6303-6998-7a60-a379b9a0d60b",
+        "gpu_c": 28,
+        "hbm_c": 29.0,
+        "vram_mib": 239.9375,
+        "power_w": 63.861,
+        "power_limit_w": 200.0,
+        "ecc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "thermal_throttle": false
+      }
+    ],
+    "host_memory": {
+      "MemAvailable": 128073838592,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "meter": {
+      "epoch": 1796664357.612278,
+      "power_w": 494.5,
+      "scope": "upstream UPS, shared installation; not GPU-only or X399-only"
+    }
+  }
+}

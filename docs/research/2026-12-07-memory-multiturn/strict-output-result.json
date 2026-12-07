@@ -1,0 +1,334 @@
+{
+  "complete": true,
+  "scope": "12 previous tasks; structural schemas from requested output contracts, no answer constants; not a new held-out semantic corpus",
+  "passed": 12,
+  "total": 12,
+  "rows": [
+    {
+      "label": "01-simple",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.630900438001845,
+      "actual": {
+        "nombre": 1
+      },
+      "expected": {
+        "nombre": 1
+      }
+    },
+    {
+      "label": "02-multiple",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.7005025000034948,
+      "actual": {
+        "carres_bleus": 2,
+        "cercles_rouges": 1
+      },
+      "expected": {
+        "carres_bleus": 2,
+        "cercles_rouges": 1
+      }
+    },
+    {
+      "label": "03-sombre",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.5899652970038005,
+      "actual": {
+        "forme": "triangle"
+      },
+      "expected": {
+        "forme": "triangle"
+      }
+    },
+    {
+      "label": "04-masque",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.7006530209982884,
+      "actual": {
+        "entierement_visible": false
+      },
+      "expected": {
+        "entierement_visible": false
+      }
+    },
+    {
+      "label": "05-texte",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.6260860630063689,
+      "actual": {
+        "texte": "LIVA-7319"
+      },
+      "expected": {
+        "texte": "LIVA-7319"
+      }
+    },
+    {
+      "label": "06-illisible",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.6239427530017565,
+      "actual": {
+        "texte": null
+      },
+      "expected": {
+        "texte": null
+      }
+    },
+    {
+      "label": "07-absence",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.6336931450059637,
+      "actual": {
+        "chat_visible": false
+      },
+      "expected": {
+        "chat_visible": false
+      }
+    },
+    {
+      "label": "08-compte",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.6007860149984481,
+      "actual": {
+        "nombre": 3
+      },
+      "expected": {
+        "nombre": 3
+      }
+    },
+    {
+      "label": "09-spatial",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.6128908509999746,
+      "actual": {
+        "position": "gauche"
+      },
+      "expected": {
+        "position": "gauche"
+      }
+    },
+    {
+      "label": "10-etat",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 0.6722429840010591,
+      "actual": {
+        "port": 25,
+        "etat": "DOWN"
+      },
+      "expected": {
+        "port": 25,
+        "etat": "DOWN"
+      }
+    },
+    {
+      "label": "document",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 5.575380384005257,
+      "actual": {
+        "debut": "AZURE-7319",
+        "milieu": "CUIVRE-2648",
+        "fin": "OPALE-9052"
+      },
+      "expected": {
+        "debut": "AZURE-7319",
+        "milieu": "CUIVRE-2648",
+        "fin": "OPALE-9052"
+      }
+    },
+    {
+      "label": "numbers",
+      "strict_json": true,
+      "semantic_exact": true,
+      "finish_reason": "stop",
+      "seconds": 2.8720886500013876,
+      "actual": {
+        "nombres": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      },
+      "expected": {
+        "nombres": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      }
+    }
+  ]
+}

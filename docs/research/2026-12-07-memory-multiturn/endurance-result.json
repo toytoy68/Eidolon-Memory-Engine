@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "started": true,
+  "target_seconds": 1800,
+  "quality_stop": true,
+  "cycles": 129,
+  "elapsed_s": 1800.303324337001,
+  "counts": {
+    "vision": {
+      "passed": 129,
+      "total": 129
+    },
+    "document": {
+      "passed": 129,
+      "total": 129
+    },
+    "numbers": {
+      "passed": 129,
+      "total": 129
+    },
+    "memory": {
+      "passed": 414,
+      "total": 414
+    }
+  },
+  "evaluated_requests": 801
+}

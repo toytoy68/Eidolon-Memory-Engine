@@ -1,0 +1,75 @@
+{
+  "complete": true,
+  "evaluated_requests": 801,
+  "groups": {
+    "vision": {
+      "total": 129,
+      "raw_json_valid": 103,
+      "typed_semantic_exact": 129,
+      "markdown_fenced": 26,
+      "finish_reasons": {
+        "stop": 129
+      },
+      "median_s": 0.6970184430028894,
+      "first_third_median_s": 0.6817856380002922,
+      "last_third_median_s": 0.699164074001601,
+      "latency_note": "Descriptive; vision/memory scenario mix varies across thirds, not an isolated performance comparison."
+    },
+    "document": {
+      "total": 129,
+      "raw_json_valid": 0,
+      "typed_semantic_exact": 129,
+      "markdown_fenced": 129,
+      "finish_reasons": {
+        "stop": 129
+      },
+      "median_s": 5.789158523002698,
+      "first_third_median_s": 5.78339252799924,
+      "last_third_median_s": 5.789559879995068,
+      "latency_note": "Descriptive; vision/memory scenario mix varies across thirds, not an isolated performance comparison."
+    },
+    "numbers": {
+      "total": 129,
+      "raw_json_valid": 129,
+      "typed_semantic_exact": 129,
+      "markdown_fenced": 0,
+      "finish_reasons": {
+        "stop": 129
+      },
+      "median_s": 2.848894257003849,
+      "first_third_median_s": 2.8441367090053973,
+      "last_third_median_s": 2.8497242750017904,
+      "latency_note": "Descriptive; vision/memory scenario mix varies across thirds, not an isolated performance comparison."
+    },
+    "memory": {
+      "total": 414,
+      "raw_json_valid": 414,
+      "typed_semantic_exact": 414,
+      "markdown_fenced": 0,
+      "finish_reasons": {
+        "stop": 414
+      },
+      "median_s": 1.4146512995030207,
+      "first_third_median_s": 1.4129270734993042,
+      "last_third_median_s": 1.416591110497393,
+      "latency_note": "Descriptive; vision/memory scenario mix varies across thirds, not an isolated performance comparison."
+    }
+  },
+  "failures": [],
+  "note": "Independent post-hoc audit; does not change frozen endurance scoring. typed semantic equality uses canonical JSON; raw JSON uses json.loads without stripping Markdown.",
+  "hardware": {
+    "samples": 1584,
+    "gpu_max_c": [
+      34,
+      31
+    ],
+    "hbm_max_c": [
+      34.0,
+      34.0
+    ],
+    "cpu_max_c": 40.0,
+    "thermal_throttle_samples": 0,
+    "ecc_changed_samples": 0,
+    "power_cap_changed_samples": 0
+  }
+}
