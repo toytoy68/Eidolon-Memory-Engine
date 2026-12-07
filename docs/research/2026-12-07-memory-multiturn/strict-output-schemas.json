@@ -1,0 +1,182 @@
+{
+  "01-simple": {
+    "type": "object",
+    "properties": {
+      "nombre": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "nombre"
+    ],
+    "additionalProperties": false
+  },
+  "02-multiple": {
+    "type": "object",
+    "properties": {
+      "carres_bleus": {
+        "type": "integer"
+      },
+      "cercles_rouges": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "carres_bleus",
+      "cercles_rouges"
+    ],
+    "additionalProperties": false
+  },
+  "03-sombre": {
+    "type": "object",
+    "properties": {
+      "forme": {
+        "type": "string",
+        "enum": [
+          "triangle",
+          "cercle",
+          "carre",
+          "indetermine"
+        ]
+      }
+    },
+    "required": [
+      "forme"
+    ],
+    "additionalProperties": false
+  },
+  "04-masque": {
+    "type": "object",
+    "properties": {
+      "entierement_visible": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "entierement_visible"
+    ],
+    "additionalProperties": false
+  },
+  "05-texte": {
+    "type": "object",
+    "properties": {
+      "texte": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "texte"
+    ],
+    "additionalProperties": false
+  },
+  "06-illisible": {
+    "type": "object",
+    "properties": {
+      "texte": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "texte"
+    ],
+    "additionalProperties": false
+  },
+  "07-absence": {
+    "type": "object",
+    "properties": {
+      "chat_visible": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "chat_visible"
+    ],
+    "additionalProperties": false
+  },
+  "08-compte": {
+    "type": "object",
+    "properties": {
+      "nombre": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "nombre"
+    ],
+    "additionalProperties": false
+  },
+  "09-spatial": {
+    "type": "object",
+    "properties": {
+      "position": {
+        "type": "string",
+        "enum": [
+          "gauche",
+          "droite"
+        ]
+      }
+    },
+    "required": [
+      "position"
+    ],
+    "additionalProperties": false
+  },
+  "10-etat": {
+    "type": "object",
+    "properties": {
+      "port": {
+        "type": "integer"
+      },
+      "etat": {
+        "type": "string",
+        "enum": [
+          "UP",
+          "DOWN"
+        ]
+      }
+    },
+    "required": [
+      "port",
+      "etat"
+    ],
+    "additionalProperties": false
+  },
+  "document": {
+    "type": "object",
+    "properties": {
+      "debut": {
+        "type": "string"
+      },
+      "milieu": {
+        "type": "string"
+      },
+      "fin": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "debut",
+      "milieu",
+      "fin"
+    ],
+    "additionalProperties": false
+  },
+  "numbers": {
+    "type": "object",
+    "properties": {
+      "nombres": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    },
+    "required": [
+      "nombres"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-12-07T17:08:41.110106+00:00",
+  "reason": "Post-hoc strict JSON format qualification; original endurance contract and failures unchanged",
+  "sha256": {
+    "run_strict_outputs.py": "f41a88cfaa195ffedbb94a07f1681befe8ccfdcfcc9566d66ac070f9dfe76507",
+    "strict-output-schemas.json": "eddec988499068217b0bb34c59803b3a9210cff296c056aa7427d71f1728ebfb",
+    "harness.py": "e26f8cdfee8c9c088572c2f9ac15b51b0589ff1e56e5b81a7242896700acadd6",
+    "support_full.py": "b2d04b13ebd3d8b1234fca3d71e47d8177b94f4dce87a5885f8e15432c15a9c5",
+    "external-inputs/vision-cases.json": "f1d41ab2c7288429c157c83f1956c8ee895a013d49298a27e282132e71ccf04a",
+    "external-inputs/document-request.json": "006fc3654225476ab5cbb2fbb99ff3103d7186fe0f90d0aae38530cc16b5f15b"
+  }
+}

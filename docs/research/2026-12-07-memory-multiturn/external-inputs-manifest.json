@@ -1,0 +1,22 @@
+{
+  "snapshot": "during endurance; original fixture hashes verified; model binaries not bundled",
+  "sha256": {
+    "campaign-hashes.json": "fbd08509f316bd35b9c68d98d7f64497ea7efbc9bacec8f656c51d847422f091",
+    "weights-manifest.json": "a3f9dc861292ed278f59dc785378788a382e13e3b7c10903cf328b0d7503bccc",
+    "a1-server-command.json": "b3b455e8109b3f6ec249a8d5221248ab89efc49ee084c885f2447f46664e7ae7",
+    "document-request.json": "006fc3654225476ab5cbb2fbb99ff3103d7186fe0f90d0aae38530cc16b5f15b",
+    "vision-cases.json": "f1d41ab2c7288429c157c83f1956c8ee895a013d49298a27e282132e71ccf04a",
+    "llama-commit.txt": "026d8ca74130d2477ac533a039745000887c27fc9b1b30cab5448f8bf1efffa6",
+    "topology.txt": "85a93339103643a8f8e57204cc0c2e625666d39e68b7f714161c8003f295ce91",
+    "vision/03-sombre.png": "15baf51867b042bdd957546b32ef198fdd166565c4b342b78e49deda60750230",
+    "vision/05-texte.png": "91604cec764c5a99cfabe97b0d5cc071e98ab22efae05c6e6c66614ea9365e7e",
+    "vision/10-etat.png": "f61eb1ef72fd0ebcbaeb58cdb1df7766b17a54dfd901553be1d94f0a472b91c1",
+    "vision/01-simple.png": "9356e8bb472c36862d0138f78524296adf95b7e1348c08511c377d5284a3f3d8",
+    "vision/09-spatial.png": "5c36fcc87e463b6f0b19fa2c9d002c08c1733d456f0b17b66de712e6b11e4707",
+    "vision/08-compte.png": "86bfc453ec80aba233f553da5661757be1c9a0b49c9fc5cca8d18f97820e473e",
+    "vision/07-absence.png": "7d6d02a1fb1532d446cd296bc0b05216d0aa0acda687dcf9304acee384989181",
+    "vision/02-multiple.png": "6278f4296524a34e73c41bae69501e518a6471ccf3de0378a56bc822693e357a",
+    "vision/06-illisible.png": "608ab42da741a46c3f1961953d9aad8192b2fd17053c3e6173b798832ced5811",
+    "vision/04-masque.png": "01ae96c347891e14b69d465d34febb0a588eade3d45aaa4ea63aa48661f5633f"
+  }
+}

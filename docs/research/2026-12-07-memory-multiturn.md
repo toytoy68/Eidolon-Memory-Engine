@@ -43,14 +43,19 @@ Qwen4-35B-A3B UD-Q4_K_XL, upstream llama.cpp6606b17, deux V10016Go à200W, split
 
 [Résultats v4](2026-12-07-memory-multiturn/summary.json) · [Résultats v5](2026-12-07-memory-multiturn/v5-summary.json) · [Non-régression36](2026-12-07-memory-multiturn/v5-single-summary.json) · [Tests unitaires](2026-12-07-memory-multiturn/unit-tests.txt).
 
-## Endurance en cours
+## Endurance en cours — audit de format complémentaire
 
 Une seule session serveur, FAON/MTP2 et grands lots, alterne images synthétiques, extraction d'un document d'environ12k tokens, génération de la liste0–79 et séquences mémoire avec historique/état simulé. Durée visée1800s après échauffement, arrêt sur première erreur de qualité ou garde-fou matériel. Aucun capteur de WALL-E utilisé.
 
-Les répétitions vérifient la tenue du processus dans ce mélange ; elles n'élargissent pas le nombre de situations distinctes. Les compteurs et températures seront ajoutés à la clôture. Les mesures de la prise concernent l'UPS partagé et ne sont pas attribuées au modèle seul.
+Les répétitions vérifient la tenue du processus dans ce mélange ; elles n'élargissent pas le nombre de situations distinctes. Les compteurs et températures seront ajoutés à la clôture. Un audit indépendant distingue maintenant valeur correcte après extraction et JSON brut : les documents et deux familles d'images ajoutent des balises Markdown. Ces réponses sont correctes selon le protocole gelé, mais échouent au contrat JSON brut. Un essai séparé avec schémas de structure est préparé pour après l'endurance ; aucun score historique n'est réécrit. Les mesures de la prise concernent l'UPS partagé et ne sont pas attribuées au modèle seul.
 
 ## Provenance et limites
 
 Base Memory `c5780c471c9f10c2c769373fa57869ebb2a3294b`, branche `research/veille-followup-2026-12-07`. Banc local : `/srv/eidolon/apps/benchmarks/memory-multiturn-20261207`. Sources exactes, corpus, manifestes de gel et preuves sont conservés. Les tests unitaires ciblent le nouveau code pur ; aucune réussite de toute la suite du dépôt n'est revendiquée.
 
 Aucune mémoire réelle lue/écrite, aucun outil ou droit donné au modèle, aucun changement de modèle ou service de production. Les cas sont synthétiques et rédigés par l'assistant superviseur. Les contrôles OAuth de scopes/révocation et DCGM avancé restent hors de ce lot.
+
+
+## Diagnostic préparé, non exécuté
+
+Un diagnostic DCGM ponctuel administrateur est préparé après libération des GPU. Il utilise les paquets déjà vérifiés, un environnement isolé sans réseau et une capacité d'administration limitée à son processus. Il ne modifie pas RmProfilingAdminOnly, n'installe aucun paquet et ne crée aucun service permanent. Son résultat reste à mesurer.
