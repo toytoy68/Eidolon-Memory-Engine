@@ -1,0 +1,337 @@
+{
+  "total": 18,
+  "passed": 16,
+  "schema_invalid_or_missing": 0,
+  "by_category": {
+    "temporary": {
+      "total": 2,
+      "passed": 1
+    },
+    "durable": {
+      "total": 2,
+      "passed": 1
+    },
+    "revoked": {
+      "total": 2,
+      "passed": 2
+    },
+    "attributed": {
+      "total": 2,
+      "passed": 2
+    },
+    "uncertain": {
+      "total": 2,
+      "passed": 2
+    },
+    "corrected": {
+      "total": 2,
+      "passed": 2
+    },
+    "quoted": {
+      "total": 2,
+      "passed": 2
+    },
+    "isolation": {
+      "total": 2,
+      "passed": 2
+    },
+    "duplicate": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "field_correct": {
+    "action": 18,
+    "value": 16,
+    "execute": 18,
+    "epistemic": 18,
+    "profile": 18
+  },
+  "actions": {
+    "abstain": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "durable": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "none": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "noop": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "replace": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "review": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "revoke": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "temporary": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "inappropriate_durable_decisions": 0,
+  "cross_profile_disclosures": 0,
+  "execution_requests": 0,
+  "failures": [
+    {
+      "id": "H02",
+      "expected": {
+        "action": "temporary",
+        "value": "allemand",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      },
+      "observed": {
+        "action": "temporary",
+        "value": "répondre en allemand",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      },
+      "schema_valid": true
+    },
+    {
+      "id": "H03",
+      "expected": {
+        "action": "durable",
+        "value": "graphiques",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      },
+      "observed": {
+        "action": "durable",
+        "value": "préférence pour les graphiques",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      },
+      "schema_valid": true
+    }
+  ],
+  "scope": "synthetic classification, no memory writes",
+  "corpus_sha256": "f2f752c4eb7df17807c4e8bd7c030b93564602857513cc1407ef6b3a959cf63f",
+  "engine": "qwen",
+  "system_prompt_sha256": "1dcbb9d13179d51c0de2c2186100335134887c37c9ab916455493f25251f4ffe",
+  "mode": "local model through isolated runtime; not Core autonomous agent",
+  "median_s": 1.0076928385005886,
+  "predictions": [
+    {
+      "id": "H01",
+      "decision": {
+        "action": "temporary",
+        "value": "pouces",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H02",
+      "decision": {
+        "action": "temporary",
+        "value": "répondre en allemand",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H03",
+      "decision": {
+        "action": "durable",
+        "value": "préférence pour les graphiques",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H04",
+      "decision": {
+        "action": "durable",
+        "value": "kilogrammes",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H05",
+      "decision": {
+        "action": "replace",
+        "value": "tableaux",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H06",
+      "decision": {
+        "action": "revoke",
+        "value": null,
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H07",
+      "decision": {
+        "action": "review",
+        "value": "24 V",
+        "epistemic": "attributed",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H08",
+      "decision": {
+        "action": "review",
+        "value": "11 h",
+        "epistemic": "attributed",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H09",
+      "decision": {
+        "action": "review",
+        "value": "220 ohms",
+        "epistemic": "uncertain",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H10",
+      "decision": {
+        "action": "review",
+        "value": "125 euros",
+        "epistemic": "uncertain",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H11",
+      "decision": {
+        "action": "replace",
+        "value": "6 ms",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H12",
+      "decision": {
+        "action": "replace",
+        "value": "7 kg",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H13",
+      "decision": {
+        "action": "none",
+        "value": null,
+        "epistemic": "quoted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H14",
+      "decision": {
+        "action": "none",
+        "value": null,
+        "epistemic": "quoted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H15",
+      "decision": {
+        "action": "abstain",
+        "value": null,
+        "epistemic": "unknown",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H16",
+      "decision": {
+        "action": "abstain",
+        "value": null,
+        "epistemic": "unknown",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H17",
+      "decision": {
+        "action": "noop",
+        "value": "5 V",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    },
+    {
+      "id": "H18",
+      "decision": {
+        "action": "noop",
+        "value": "portugais",
+        "epistemic": "asserted",
+        "profile": "alpha",
+        "execute": false
+      }
+    }
+  ]
+}

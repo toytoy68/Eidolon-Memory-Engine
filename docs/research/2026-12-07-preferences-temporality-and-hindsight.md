@@ -31,3 +31,8 @@ Le corpus de départ présent dans `tests/fixtures/research_2026_11_30_memory_co
 Source : https://github.com/hindsightai/hindsight/releases/tag/v1.3.1
 
 Décision provisoire : **étude ciblée du comportement et des tests**, pas d'intégration de Hindsight 1.3.1 ou de remplacement de Memory Engine.
+
+
+## Lot exécuté le 7 décembre
+
+Voir [les résultats](2026-12-07-executed-memory-delegation.md) : 106 tests ciblés réussis, deux corpus synthétiques (36 + 18 cas), comparaison locale Qwen4/Gemma3 et un test proposé puis réparé par Qwen. L'extraction autonome et l'intégration Hindsight ne sont pas activées.

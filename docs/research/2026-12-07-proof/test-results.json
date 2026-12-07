@@ -1,0 +1,15 @@
+{
+  "baseline_commit": "fbaf7ac27c127d57c9e8d51de5a3480f79574d94",
+  "python": "3.13.5",
+  "pytest": "9.1.1",
+  "existing_targeted": 60,
+  "new_tests": 46,
+  "total_passed": 106,
+  "local_model_proposed_test": {
+    "initial": "pytest fixture score not found",
+    "after_model_repair": "1 passed",
+    "included_in_new_tests": true
+  },
+  "production_memory_writes": 0,
+  "tests_scope": "temporary filesystem; declared metadata; not autonomous extraction or OAuth authorization"
+}
