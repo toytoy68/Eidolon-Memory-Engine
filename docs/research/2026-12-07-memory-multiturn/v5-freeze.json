@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T16:50:43.438114+00:00",
+  "sha256": {
+    "scenarios-v5.json": "88c460e7d9a6c5601a881eebec994275a755ffd20b5d12d74be0e29c4a4a1153",
+    "fresh-transitions.json": "e4b6699a9f8b97f1fef7f18bd776f2df24e4cfd64310af9f44c5a7d988975d5c",
+    "prompt-v5.txt": "161d3a5b05daace42b29660cd127b74f26f3b24c30fc02871e188039ee282b1e",
+    "examples-v5.json": "83fe6f58422a85b3443e3ec0a02104439b981f4707faf581e6aa517046f93b11",
+    "schema.json": "a6823e0c1daeb5aef9e26e6e34d7e901382befe743ceef54682735b3ea90fdb9",
+    "regression-single-36.json": "2ae47a8980df9674e76b62dc6d5499446b696f1afefb638daf83d8fecf8e4593",
+    "context_policy.py": "691af9585aa3a9fbaa865a238180c854bf4ac881d892f1393f1dc4d7b7314de5",
+    "run_v5_multiturn.py": "59ba6a0c124c9d81b3384d3d06f3fdef3252213a9824fbd2da7853ed08c7c1ba",
+    "run_v5_single.py": "bf039d4941ca2778f66ea01a30811b3b3d8e8e2cda590bba0e8d64e25f97cf7c",
+    "run_v5.py": "88e59900d4cff0398ae3fc485ad211cf1627c75be23772066b6082d6b543ea20",
+    "harness.py": "e26f8cdfee8c9c088572c2f9ac15b51b0589ff1e56e5b81a7242896700acadd6",
+    "support_full.py": "b2d04b13ebd3d8b1234fca3d71e47d8177b94f4dce87a5885f8e15432c15a9c5"
+  },
+  "design": "Original24 plus8 fresh transitions, four context/MTP profiles =128; unchanged prior36 single-turn cases on MTP2. No output postprocessing, no modified old oracle.",
+  "gate": "All128 classification/state/context checks plus36 single-turn scores pass, no guard rejections, before endurance."
+}

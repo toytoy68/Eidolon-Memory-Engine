@@ -1,0 +1,18 @@
+test_current_mode_excludes_history (test_context_policy.ContextTests.test_current_mode_excludes_history) ... ok
+test_duplicate_requires_same_source (test_context_policy.ContextTests.test_duplicate_requires_same_source) ... ok
+test_durable_replace_revoke_scope (test_context_policy.ContextTests.test_durable_replace_revoke_scope) ... ok
+test_foreign_records_never_in_payload (test_context_policy.ContextTests.test_foreign_records_never_in_payload) ... ok
+test_history_identity_conflict_rejected (test_context_policy.ContextTests.test_history_identity_conflict_rejected) ... ok
+test_history_is_profile_scoped_and_refiltered (test_context_policy.ContextTests.test_history_is_profile_scoped_and_refiltered) ... ok
+test_inputs_not_mutated (test_context_policy.ContextTests.test_inputs_not_mutated) ... ok
+test_invalid_incoming_rejected (test_context_policy.ContextTests.test_invalid_incoming_rejected) ... ok
+test_invalid_null_or_provenance_rejected (test_context_policy.ContextTests.test_invalid_null_or_provenance_rejected) ... ok
+test_model_cannot_grant_authority (test_context_policy.ContextTests.test_model_cannot_grant_authority) ... ok
+test_non_mutating_actions_preserve_ledger (test_context_policy.ContextTests.test_non_mutating_actions_preserve_ledger) ... ok
+test_profile_spoof_rejected (test_context_policy.ContextTests.test_profile_spoof_rejected) ... ok
+test_unconfirmed_mutation_rejected (test_context_policy.ContextTests.test_unconfirmed_mutation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK

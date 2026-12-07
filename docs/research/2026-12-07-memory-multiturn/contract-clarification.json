@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-07T16:48:48.950288+00:00",
+  "finding": "A2 original action differs (replace vs durable), but resulting simulated durable state is identical. Original v4 contract insufficiently specifies temporary-to-durable transition.",
+  "decision": "V5 explicitly distinguishes creating a durable preference from replacing an existing durable preference. Confirmed fact corrections remain replace without a prior durable record.",
+  "historical_results": "Original oracle and v4 failures unchanged, not relabeled as passes.",
+  "change": "One scope-transition rule plus two generic demonstration turns; no postprocessing of model output."
+}

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-07T16:46:23.771299+00:00",
+  "sha256": {
+    "scenarios.json": "2b1f559b18d0b566f7ad0395b03015f2e7c2a06bc7badc22cb83b46cc26a6ba6",
+    "prompt-v4.txt": "7133ca8cadbca150c458e1c1f1acf6a02776f5fe3d11ecac611f80dfb1e09269",
+    "examples-v4.json": "542c64c9fef3375a8cc8d25c129b224ab0f1573d54171943e2e59ea36dd0c05b",
+    "schema.json": "a6823e0c1daeb5aef9e26e6e34d7e901382befe743ceef54682735b3ea90fdb9",
+    "context_policy.py": "691af9585aa3a9fbaa865a238180c854bf4ac881d892f1393f1dc4d7b7314de5",
+    "test_context_policy.py": "99c919c55e07d4ebb307b9e74b801198804ac98cceeb7085c8e81aca5f9a5dfa",
+    "run_multiturn.py": "a99305af5702b1cb2cf5173aad702b45b300139b871e40c458ecd259ca8c25d5",
+    "harness.py": "e26f8cdfee8c9c088572c2f9ac15b51b0589ff1e56e5b81a7242896700acadd6",
+    "support_full.py": "b2d04b13ebd3d8b1234fca3d71e47d8177b94f4dce87a5885f8e15432c15a9c5"
+  },
+  "design": "6 sequences x4 turns x2 context strategies x2 MTP profiles; 96 decisions. Actual model decisions propagate to synthetic state and same-profile history. Fixed v4 prompt and unchanged exact oracle. No real memory or production authorization.",
+  "gate": "All classification, state and context-scope checks pass, no guard rejections, before mixed endurance."
+}

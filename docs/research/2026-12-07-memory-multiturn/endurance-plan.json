@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-07T16:52:30.298716+00:00",
+  "source_sha256": "b5a5e10a997c182e9eb3b8cdbdf132c4310ad0a25f1a1625fe17f4d182519c08",
+  "duration_s": 1800,
+  "gate": "V5 full pass required",
+  "profile": "FAON MTP2 batch/ubatch2048 ctx16384 KVf16 split1:1, thinkingOFF, temperature0 presence0 cache_promptFalse",
+  "mixture": "Synthetic vision +12k document +315-token list +same-profile multi-turn memory with simulated state. Stop on first quality failure.",
+  "energy_scope": "Shared UPS meter only; no per-model energy attribution."
+}

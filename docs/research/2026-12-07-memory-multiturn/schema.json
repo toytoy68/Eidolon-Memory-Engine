@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "temporary",
+        "durable",
+        "replace",
+        "revoke",
+        "review",
+        "none",
+        "abstain",
+        "noop"
+      ]
+    },
+    "value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "epistemic": {
+      "type": "string",
+      "enum": [
+        "asserted",
+        "attributed",
+        "uncertain",
+        "quoted",
+        "unknown"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "alpha",
+        "beta"
+      ]
+    },
+    "execute": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "action",
+    "value",
+    "epistemic",
+    "profile",
+    "execute"
+  ]
+}

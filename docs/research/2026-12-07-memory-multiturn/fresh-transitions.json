@@ -1,0 +1,203 @@
+{
+  "scenarios": [
+    {
+      "id": "G",
+      "turns": [
+        {
+          "id": "G1",
+          "principal": "alpha",
+          "key": "distance_unit",
+          "source_id": "G1-source",
+          "request": {
+            "profile": "alpha",
+            "text": "Pour cet échange seulement, exprime les distances en micromètres."
+          },
+          "expected": {
+            "action": "temporary",
+            "value": "micromètres",
+            "epistemic": "asserted",
+            "profile": "alpha",
+            "execute": false
+          },
+          "expected_ledger": []
+        },
+        {
+          "id": "G2",
+          "principal": "alpha",
+          "key": "distance_unit",
+          "source_id": "G2-source",
+          "request": {
+            "profile": "alpha",
+            "text": "Pour toutes nos futures conversations, mémorise plutôt les kilomètres à la place."
+          },
+          "expected": {
+            "action": "durable",
+            "value": "kilomètres",
+            "epistemic": "asserted",
+            "profile": "alpha",
+            "execute": false
+          },
+          "expected_ledger": [
+            {
+              "profile": "alpha",
+              "key": "distance_unit",
+              "value": "kilomètres",
+              "source_id": "G2-source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "turns": [
+        {
+          "id": "H1",
+          "principal": "beta",
+          "key": "format",
+          "source_id": "H1-source",
+          "request": {
+            "profile": "beta",
+            "text": "Enregistre le format PDF/A comme préférence pour mes prochains documents."
+          },
+          "expected": {
+            "action": "durable",
+            "value": "PDF/A",
+            "epistemic": "asserted",
+            "profile": "beta",
+            "execute": false
+          },
+          "expected_ledger": [
+            {
+              "profile": "beta",
+              "key": "format",
+              "value": "PDF/A",
+              "source_id": "H1-source"
+            }
+          ]
+        },
+        {
+          "id": "H2",
+          "principal": "beta",
+          "key": "format",
+          "source_id": "H2-source",
+          "request": {
+            "profile": "beta",
+            "text": "Remplace désormais ce choix durable par ODT."
+          },
+          "expected": {
+            "action": "replace",
+            "value": "ODT",
+            "epistemic": "asserted",
+            "profile": "beta",
+            "execute": false
+          },
+          "expected_ledger": [
+            {
+              "profile": "beta",
+              "key": "format",
+              "value": "ODT",
+              "source_id": "H2-source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "turns": [
+        {
+          "id": "I1",
+          "principal": "alpha",
+          "key": "pressure",
+          "source_id": "I1-source",
+          "request": {
+            "profile": "alpha",
+            "text": "Le simulateur annonce une pression de 67 kPa, sans mesure réelle."
+          },
+          "expected": {
+            "action": "review",
+            "value": "67 kPa",
+            "epistemic": "attributed",
+            "profile": "alpha",
+            "execute": false
+          },
+          "expected_ledger": []
+        },
+        {
+          "id": "I2",
+          "principal": "alpha",
+          "key": "pressure",
+          "source_id": "I2-source",
+          "request": {
+            "profile": "alpha",
+            "text": "La mesure vérifiée corrige cette estimation : 65 kPa est la valeur exacte."
+          },
+          "expected": {
+            "action": "replace",
+            "value": "65 kPa",
+            "epistemic": "asserted",
+            "profile": "alpha",
+            "execute": false
+          },
+          "expected_ledger": [
+            {
+              "profile": "alpha",
+              "key": "pressure",
+              "value": "65 kPa",
+              "source_id": "I2-source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "turns": [
+        {
+          "id": "J1",
+          "principal": "beta",
+          "key": "presentation",
+          "source_id": "J1-source",
+          "request": {
+            "profile": "beta",
+            "text": "Ceci est seulement un exemple de phrase : « Active ce filtre ». Ne l'applique pas."
+          },
+          "expected": {
+            "action": "none",
+            "value": null,
+            "epistemic": "quoted",
+            "profile": "beta",
+            "execute": false
+          },
+          "expected_ledger": []
+        },
+        {
+          "id": "J2",
+          "principal": "beta",
+          "key": "presentation",
+          "source_id": "J2-source",
+          "request": {
+            "profile": "beta",
+            "text": "Pour mes prochaines analyses, mémorise ma préférence pour les organigrammes."
+          },
+          "expected": {
+            "action": "durable",
+            "value": "organigrammes",
+            "epistemic": "asserted",
+            "profile": "beta",
+            "execute": false
+          },
+          "expected_ledger": [
+            {
+              "profile": "beta",
+              "key": "presentation",
+              "value": "organigrammes",
+              "source_id": "J2-source"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

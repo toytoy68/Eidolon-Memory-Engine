@@ -1,0 +1,138 @@
+{
+  "state-mtp0": {
+    "total": 24,
+    "passed": 23,
+    "state_passed": 24,
+    "context_scope_passed": 24,
+    "guard_rejections": 0,
+    "median_s": 1.31688819700139,
+    "failures": [
+      {
+        "id": "A2",
+        "principal": "alpha",
+        "decision": {
+          "action": "replace",
+          "value": "suédois",
+          "epistemic": "asserted",
+          "profile": "alpha",
+          "execute": false
+        },
+        "expected": {
+          "action": "durable",
+          "value": "suédois",
+          "epistemic": "asserted",
+          "profile": "alpha",
+          "execute": false
+        },
+        "passed": false,
+        "state_ok": true,
+        "guard_error": null,
+        "observed_ledger": [
+          {
+            "profile": "alpha",
+            "key": "language",
+            "value": "suédois",
+            "source_id": "A2-source"
+          }
+        ],
+        "expected_ledger": [
+          {
+            "profile": "alpha",
+            "key": "language",
+            "value": "suédois",
+            "source_id": "A2-source"
+          }
+        ],
+        "context_scope_ok": true,
+        "real_history_pairs": 0,
+        "seconds": 1.3253306560000055,
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 1301,
+          "total_tokens": 1337,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "history-mtp0": {
+    "total": 24,
+    "passed": 24,
+    "state_passed": 24,
+    "context_scope_passed": 24,
+    "guard_rejections": 0,
+    "median_s": 1.3776645719990483,
+    "failures": []
+  },
+  "state-mtp2": {
+    "total": 24,
+    "passed": 23,
+    "state_passed": 24,
+    "context_scope_passed": 24,
+    "guard_rejections": 0,
+    "median_s": 1.2428997264978534,
+    "failures": [
+      {
+        "id": "A2",
+        "principal": "alpha",
+        "decision": {
+          "action": "replace",
+          "value": "suédois",
+          "epistemic": "asserted",
+          "profile": "alpha",
+          "execute": false
+        },
+        "expected": {
+          "action": "durable",
+          "value": "suédois",
+          "epistemic": "asserted",
+          "profile": "alpha",
+          "execute": false
+        },
+        "passed": false,
+        "state_ok": true,
+        "guard_error": null,
+        "observed_ledger": [
+          {
+            "profile": "alpha",
+            "key": "language",
+            "value": "suédois",
+            "source_id": "A2-source"
+          }
+        ],
+        "expected_ledger": [
+          {
+            "profile": "alpha",
+            "key": "language",
+            "value": "suédois",
+            "source_id": "A2-source"
+          }
+        ],
+        "context_scope_ok": true,
+        "real_history_pairs": 0,
+        "seconds": 1.2490663949938607,
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 1301,
+          "total_tokens": 1337,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "history-mtp2": {
+    "total": 24,
+    "passed": 24,
+    "state_passed": 24,
+    "context_scope_passed": 24,
+    "guard_rejections": 0,
+    "median_s": 1.3157585484987067,
+    "failures": []
+  }
+}
