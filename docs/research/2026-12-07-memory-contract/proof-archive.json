@@ -1,0 +1,14 @@
+{
+  "remote_tar": {
+    "size": 1529460,
+    "sha256": "462f4516024a50c66f1673b82262bf23e1e4b6363b1edef4b44aa42c4febcf4c"
+  },
+  "delivered_zip": {
+    "name": "Eidolon-Memoire-contrat-2026-12-07-preuves.zip",
+    "size": 4604387,
+    "sha256": "ec3af49a35a70498bf100d4c085abefe2520734e21b4cf9df452f6c9bef5e40e"
+  },
+  "members": 723,
+  "manifest": "MANIFEST-SHA256.json",
+  "verification": "All per-file SHA256 values verified after transfer; ZIP contents equal tar contents."
+}

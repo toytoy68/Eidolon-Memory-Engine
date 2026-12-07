@@ -1,0 +1,11 @@
+{
+  "author": "Codex supervising assistant",
+  "local_model": "Qwen4 on Eidolon-OS",
+  "first_proposal": "rejected: changed durable/quoted semantics, confused sampler presence_penalty with noop, output outside JSON",
+  "revision": "accepted as draft after explicit corrective feedback",
+  "supervisor_edits": [
+    "Rename v2 heading to classification rules",
+    "Clarify canonical value as useful argument, retaining necessary noun qualifiers; no case IDs or lookup replacement"
+  ],
+  "limits": "No autonomous tools, memory writes or deployment; proposal is not evidence of correctness."
+}

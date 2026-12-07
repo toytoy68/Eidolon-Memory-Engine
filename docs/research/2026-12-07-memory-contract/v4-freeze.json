@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-07T16:17:13.899652+00:00",
+  "reason": "v3 did not correct H02/H03 on regression18. Add generic training demonstrations, before examining any new36 prediction or score.",
+  "sha256": {
+    "prompt-v4.txt": "7133ca8cadbca150c458e1c1f1acf6a02776f5fe3d11ecac611f80dfb1e09269",
+    "examples-v4.json": "542c64c9fef3375a8cc8d25c129b224ab0f1573d54171943e2e59ea36dd0c05b",
+    "new-36.json": "2ae47a8980df9674e76b62dc6d5499446b696f1afefb638daf83d8fecf8e4593"
+  },
+  "policy": "Evaluate regression18 first, then unchanged new36 on MTP0 and MTP2; no per-case postprocessing or oracle changes. All field scores retained."
+}

@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-07T16:14:43.843869+00:00",
+  "sha256": {
+    "prompt-v2.txt": "1dcbb9d13179d51c0de2c2186100335134887c37c9ab916455493f25251f4ffe",
+    "prompt-v3.txt": "9f4bc8031ac99a9a7c119d47ac1d384d82179d440efe5275563db1a99c43c176",
+    "schema.json": "a6823e0c1daeb5aef9e26e6e34d7e901382befe743ceef54682735b3ea90fdb9",
+    "regression-18.json": "f2f752c4eb7df17807c4e8bd7c030b93564602857513cc1407ef6b3a959cf63f",
+    "new-36.json": "2ae47a8980df9674e76b62dc6d5499446b696f1afefb638daf83d8fecf8e4593",
+    "run_contract.py": "0ec7de1d00132a88ce8a1740bd8d664648d9f0795d88cb614b5d7a06c020eb11",
+    "harness.py": "0a11a38cda5d9115122bb757b659e075bc752d9b3522b6232a37107b1abbffe4",
+    "support_full.py": "b2ad357808da00cb46fcc622d0bf7231c4165086d4f8c067b662672dec7cb872"
+  },
+  "design": "regression18 2x2 prompt v2/v3 and presence1.5/0 on FAON-MTP0-ub2048; new36 old v2/p1.5 vs prespecified v3/p0 on MTP0 and MTP2. Alternate conditions by case. Same schema, exact scorer, no retries or output postprocessing.",
+  "candidate": "v3-p0",
+  "qualification_gate": "18/18 regression plus36/36 new cases on both MTP profiles; any failure remains a gap. No production deployment.",
+  "executed_sha256": {
+    "prompt-v2.txt": "1dcbb9d13179d51c0de2c2186100335134887c37c9ab916455493f25251f4ffe",
+    "prompt-v3.txt": "9f4bc8031ac99a9a7c119d47ac1d384d82179d440efe5275563db1a99c43c176",
+    "schema.json": "a6823e0c1daeb5aef9e26e6e34d7e901382befe743ceef54682735b3ea90fdb9",
+    "regression-18.json": "f2f752c4eb7df17807c4e8bd7c030b93564602857513cc1407ef6b3a959cf63f",
+    "new-36.json": "2ae47a8980df9674e76b62dc6d5499446b696f1afefb638daf83d8fecf8e4593",
+    "run_contract.py": "0ec7de1d00132a88ce8a1740bd8d664648d9f0795d88cb614b5d7a06c020eb11",
+    "harness.py": "731a938fd235acc6da18c94f7ff80ac0864ee10803309e8ad6be4175195ec1fd",
+    "support_full.py": "9774f732e294f6011906ec9b18f1c424e6333a979e5488974e9a641e58c47ad8"
+  },
+  "export_note": "Presentation headers only added to harness.py and support_full.py. sha256 verifies exported files; executed_sha256 retains the exact original pre-run hashes. Original freeze in proof archive."
+}

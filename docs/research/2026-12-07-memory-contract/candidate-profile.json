@@ -1,0 +1,36 @@
+{
+  "status": "research-candidate; not deployed",
+  "model": "Qwen4-35B-A3B UD-Q4_K_XL",
+  "backend_commit": "6606b17dd38199a6320ea788536ab14007ebe60c",
+  "context_size": 16384,
+  "flash_attention": true,
+  "kv_cache": "f16",
+  "batch": 2048,
+  "ubatch": 2048,
+  "tensor_split": "1,1",
+  "vision_loaded": true,
+  "thinking": false,
+  "validated_mtp": [
+    0,
+    2
+  ],
+  "system_file": "prompt-v4.txt",
+  "few_shot_file": "examples-v4.json",
+  "response_schema_file": "schema.json",
+  "sampling": {
+    "temperature": 0,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "cache_prompt": false
+  },
+  "limits": [
+    "Schema uses synthetic alpha/beta profiles only.",
+    "No memory writes, tools, authorizations or runtime adapter.",
+    "Validated on 18 regression +36 new synthetic cases; new36 repeated on MTP0/MTP2.",
+    "Not a production security boundary or general guarantee."
+  ]
+}

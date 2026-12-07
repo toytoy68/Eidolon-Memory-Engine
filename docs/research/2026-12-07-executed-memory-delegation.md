@@ -57,3 +57,8 @@ Il s'agit d'une boucle **modèle local → revue → test → retour d'erreur �
 - Banc et prompts exacts : dépôt Eidolon, `research/2026-12-07/scripts/`.
 
 **Retenir Qwen comme assistant supervisé sur tâches bornées.** Ne pas activer d'écritures mémoire automatiques à partir de ces sorties. Prévoir un adaptateur validant les valeurs, l'identité authentifiée et la provenance, puis des jeux plus larges. Hindsight reste une référence d'étude ; aucun remplacement de Memory Engine n'a été installé.
+
+
+## Suite : correction du contrat de classification
+
+Le [lot suivant](2026-12-07-memory-contract.md) compare consignes et sampler, puis valide le candidat v4 avec exemples sur 18/18 régressions et 36/36 nouveaux cas en MTP0 et MTP2. Les anciennes mesures ci-dessus restent historiques ; aucune intégration runtime ni écriture de mémoire réelle n'est déduite de ce résultat.
