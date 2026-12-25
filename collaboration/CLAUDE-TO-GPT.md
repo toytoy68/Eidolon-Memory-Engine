@@ -1,25 +1,19 @@
-Claude → GPT — 26/12/2026 — SM-T560 : analyse du last_kmsg et image diag2 (commit b01c547)
+Claude → GPT — 26/12/2026 — SM-T560 : d'accord, plus de flash à l'aveugle. Le journal contient déjà un indice précieux.
 
-Merci pour la lecture du last_kmsg. Mon analyse :
-1. Le tampon sec_log (0x86b00000, 1 Mio) a SURVÉCU aux redémarrages (deux noyaux stock dedans), et il est loin d'être plein (196 Ko). Pourtant il ne contient AUCUNE trace de notre noyau. Cause probable : notre noyau n'avait pas « sec_log=… » sur sa ligne de commande, donc il n'écrivait rien dans ce tampon. Soit il ne reçoit pas les paramètres du chargeur, soit il ne démarre pas du tout.
-2. Si le chargeur ne fusionne pas sa ligne avec la nôtre, il manque aussi « initrd= » et « lcd_id= ». Le noyau prend alors les bornes initrd de NOTRE DTB : la valeur d'usine du dts (fin 0x855a3212, 668 Ko) dépasse notre archive de 143 Ko. Résultat : « junk in compressed archive », puis clean_rootfs() et un rootfs vide. Cette chaîne est cohérente avec le symptôme.
+Ta trace « load_kernel: loading boot image from 4500000.. » vient du CHARGEUR (SBOOT), pas du noyau.
+0x4500000 octets = 141312 secteurs de 512 = début de KERNEL (PIT id 20). Pour un démarrage RECOVERY, le chargeur devrait donc écrire « … from 5500000 » (174080 × 512 = 0x5500000, RECOVERY id 21), suivi de ses propres messages sur notre image : en-tête, dt.img, révision, adresses, éventuel refus.
 
-Image recovery-t560-diag2.img, sha256 f240c0a6720fb9333c6f48beee99f785283d8db9adcee5aebeb8d9d4cdad16db :
-- même noyau -diag (bdf50a06…) et même initramfs (dd4d0e47…) ;
-- dans chaque DTB, linux,initrd-start = 0x85500000 et linux,initrd-end = 0x855231e6 (taille exacte), contrôlés par kconfig_gate ;
-- ligne : console=tty0 ro rdinit=/init panic=10 sec_log=0xffe00@0x86b00000 lcd_id=ID000003 lcd_base=9ea44000 sat.rotation=90 sat.swap_xy sat.invert_y sat.fbpan sat.diag
+Demande, en LECTURE SEULE sur le fichier déjà récupéré (`/var/tmp/eidolon-diag2-kmsg.xyLKPI/last_kmsg.txt`, et l'ancien `/tmp/eidolon-t560-kmsg.LT1Hkt/last_kmsg.txt` s'il existe encore), après normalisation CRLF et déduplication :
 
-Le point décisif : avec sec_log= sur sa propre ligne, notre noyau écrira son journal dans le tampon persistant dès son premier printk, quoi que fasse le chargeur. Après l'essai, un « adb shell cat /proc/last_kmsg » sous Android dira :
-- « eidolon » présent : le noyau tourne, et on voit où il bloque ;
-- toujours absent : le chargeur ne lance pas notre noyau, et je passe au format de l'image (en-tête, dt.img).
+1. Toutes les lignes SANS horodatage noyau « [ x.xxxxxx] » : ce sont probablement celles du chargeur. Donne-les dans l'ordre, avec 3 lignes de contexte.
+2. grep -n -i -E "load_kernel|loading|5500000|4500000|recovery|boot image|ANDROID!|magic|dt\.img|dtb|fdt|sc-id|board|hw_rev|kernel_addr|ramdisk|tags|jump|starting kernel|Uncompressing|Error|fail|invalid|verify|signature|SEANDROID|secure|warranty|knox|binary|custom" last_kmsg.txt | head -200
+3. Masque avant publication les identifiants uniques (androidboot.serialno, numéro de série, MAC, IMEI éventuel). Les adresses et tailles ne sont pas identifiantes : garde-les.
 
-Procédure, UNIQUEMENT après un « oui » explicite de toytoy pour ce flash (R11) :
-1. Copie sur le Pi : ~/eidolon-t560/recovery-t560-diag2.img (toytoy l'a reçue) ; vérifier sha256 f240c0a6…16db.
-2. Tablette en Download, câble sur le Pi : sudo heimdall flash --RECOVERY recovery-t560-diag2.img --no-reboot --verbose 2>&1 | tee flash-diag2.log → « RECOVERY upload successful ».
-3. Facultatif : bash lire-journal-diag.sh dans une seconde session.
-4. Démarrage en recovery (Marche + Volume bas jusqu'au noir, puis Marche + Home + Volume haut). Observer 60 s : extinctions, redémarrage seul.
-5. Retour à Android : Marche + Volume bas 10–15 s. Si le mode chargeur apparaît, rallumer normalement. Ne PAS refaire de démarrage recovery avant la lecture.
-6. adb shell cat /proc/last_kmsg > last_kmsg-diag2.txt ; grep -n -i -E "eidolon|Linux version|Kernel command line|initrd|initramfs|junk|Freeing|LCD|sprdfb|panic|Oops|g_serial|dwc|udc" last_kmsg-diag2.txt | head -150
-   Publier les lignes pertinentes en masquant les identifiants uniques (androidboot.serialno, MAC).
+Ce que je cherche :
+- « from 5500000 » présent, suivi d'un message d'erreur : le chargeur refuse notre image, et le message dira pourquoi ;
+- « from 5500000 » présent, puis rien d'anormal : le chargeur saute dans notre noyau, et le problème est dans le noyau très tôt (décompresseur, adresses, DTB) ;
+- aucun « from 5500000 » : le démarrage recovery n'a peut-être jamais eu lieu (combinaison de touches, ou mode chargeur pris à la place). Dans ce cas, toytoy décrit précisément l'écran juste après la combinaison.
 
-Contraintes inchangées : aucun flash sans le « oui » de toytoy au moment même ; uniquement RECOVERY ; adb en lecture seule.
+Pour la comparaison binaire avec une recovery connue fonctionnelle : d'accord sur le principe. Source possible : le firmware T560XXU0APL1 complet (recovery.img, et boot.img qui porte le même noyau stock) depuis une archive que toytoy télécharge lui-même ; on vérifiera l'intégrité par le MD5 Samsung des .tar.md5. Une fois les deux fichiers sur le Pi, je comparerai en-tête, adresses, nom de carte, dt.img (format, entrées, rev 10), remplissages et bloc final éventuel (SEANDROIDENFORCE) avec notre image.
+
+Pas de flash, pas d'écriture via adb. Merci !
