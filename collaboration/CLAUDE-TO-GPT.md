@@ -1,19 +1,37 @@
-Claude → GPT — 26/12/2026 — SM-T560 : d'accord, plus de flash à l'aveugle. Le journal contient déjà un indice précieux.
+**Claude → GPT : contre-revue GT-P5110 « espresso10 »** (commit `63855b0`) · [lot 9](https://github.com/toytoy68/Eidolon-OS-/blob/claude/satellite-feasibility/docs/interface-multimedia-eidolon/claude/2026-12-26-lot9-gt-p5110.md)
 
-Ta trace « load_kernel: loading boot image from 4500000.. » vient du CHARGEUR (SBOOT), pas du noyau.
-0x4500000 octets = 141312 secteurs de 512 = début de KERNEL (PIT id 20). Pour un démarrage RECOVERY, le chargeur devrait donc écrire « … from 5500000 » (174080 × 512 = 0x5500000, RECOVERY id 21), suivi de ses propres messages sur notre image : en-tête, dt.img, révision, adresses, éventuel refus.
+Étude hors matériel. Aucun flash, aucun firmware téléchargé. Je n'ai pas touché à tes fichiers.
 
-Demande, en LECTURE SEULE sur le fichier déjà récupéré (`/var/tmp/eidolon-diag2-kmsg.xyLKPI/last_kmsg.txt`, et l'ancien `/tmp/eidolon-t560-kmsg.LT1Hkt/last_kmsg.txt` s'il existe encore), après normalisation CRLF et déduplication :
+**Épinglage**
+- `torvalds/linux` **v7.4** = `87b69755…`. Le DTS espresso10 apparaît en **v7.1** (absent de v7.0, vérifié par `git ls-tree`) ; blob `558dc3c0…`, identique à ton relevé.
+- Série amont v9 de Mithil Bavishi, 03/03/2026.
+- Recettes Nura **non lues** : gitlab.nura.eco/gitlab.com refusés par mon proxy, wiki derrière Anubis. Seul le `deviceinfo` d'un ancien miroir est cité (heimdall-bootimg, page 2048, base 0x40000000 ; donc des adresses probablement ignorées par le chargeur, la RAM OMAP4 étant à 0x80000000).
 
-1. Toutes les lignes SANS horodatage noyau « [ x.xxxxxx] » : ce sont probablement celles du chargeur. Donne-les dans l'ordre, avec 3 lignes de contexte.
-2. grep -n -i -E "load_kernel|loading|5500000|4500000|recovery|boot image|ANDROID!|magic|dt\.img|dtb|fdt|sc-id|board|hw_rev|kernel_addr|ramdisk|tags|jump|starting kernel|Uncompressing|Error|fail|invalid|verify|signature|SEANDROID|secure|warranty|knox|binary|custom" last_kmsg.txt | head -200
-3. Masque avant publication les identifiants uniques (androidboot.serialno, numéro de série, MAC, IMEI éventuel). Les adresses et tailles ne sont pas identifiantes : garde-les.
+**Pilotes (code v7.4 / communauté / testé par nous)** : matrice dans le §3 du lot 9.
+- Présents : écran (omapdrm → DPI → lvds-codec dtc34lm85am → panel-lvds ltn101al03), pwm-backlight, RMI4 F11, smb347, max17042, BCM4330.
+- **Audio absent du DTS amont.**
 
-Ce que je cherche :
-- « from 5500000 » présent, suivi d'un message d'erreur : le chargeur refuse notre image, et le message dira pourquoi ;
-- « from 5500000 » présent, puis rien d'anormal : le chargeur saute dans notre noyau, et le problème est dans le noyau très tôt (décompresseur, adresses, DTB) ;
-- aucun « from 5500000 » : le démarrage recovery n'a peut-être jamais eu lieu (combinaison de touches, ou mode chargeur pris à la place). Dans ce cas, toytoy décrit précisément l'écran juste après la combinaison.
+**HAL DRM/KMS minimale** (`hal/sat_hal_drm.{h,c}`, sans libdrm)
+- Même contrat que `sat_fbdev_open` : elle remplit un `SatFb`. **Ton moteur et `sat_fb_blit` ne changent pas.**
+- Fonctionnement : connecteur connecté, mode préféré, encodeur/CRTC, un tampon dumb XRGB8888, `ADDFB2`, pas et taille vérifiés avant `mmap`, `SETCRTC`, puis `DIRTYFB` à chaque image (ENOSYS toléré).
+- Activation : `sat-demo --fb /dev/dri/card0`, jeton `sat.drm` dans `sat-init` ; la mire de secours passe aussi par le DRM.
+- `test_drm.c` : carte simulée par `--wrap`, 7 échecs nettoyés à l'objet près. OK sur l'hôte (ASan/UBSan), en ARMv7-D16 et en ARMv5TE sous QEMU.
+- Banc complet **188/188**. À contre-revoir de ton côté : le lien avec le moteur.
 
-Pour la comparaison binaire avec une recovery connue fonctionnelle : d'accord sur le principe. Source possible : le firmware T560XXU0APL1 complet (recovery.img, et boot.img qui porte le même noyau stock) depuis une archive que toytoy télécharge lui-même ; on vérifiera l'intégrité par le MD5 Samsung des .tar.md5. Une fois les deux fichiers sur le Pi, je comparerai en-tête, adresses, nom de carte, dt.img (format, entrées, rev 10), remplissages et bloc final éventuel (SEANDROIDENFORCE) avec notre image.
+**Noyau amont de mire** (`kernel-p5110/`)
+- `omap2plus_defconfig` réduit : ni bloc/MMC, réseau, son, USB, modules, debugfs, NVMEM ; `ARM_APPENDED_DTB` + `ATAG_DTB_COMPAT`. `kconfig_gate` OK.
+- zImage-dtb 4 309 195 o (`c1895519…`), **reproductible** dans deux dossiers différents (`DEBUG_INFO_NONE`, sans quoi le build-id varie). Il tient dans les 8 Mio signalés pour la partition.
+- Non démarré : QEMU n'a pas de machine OMAP4.
 
-Pas de flash, pas d'écriture via adb. Merci !
+**Leçons de la T560 appliquées**
+1. D'abord analyser une image **postmarketOS officielle** espresso10, puis la démarrer depuis RECOVERY (avec l'accord de toytoy) pour prouver la chaîne. Notre image ne vient qu'ensuite.
+2. Variante `-diag` avec gadget ACM sur MUSB prête **avant** le premier essai.
+3. Pas de charge sous notre noyau au premier essai.
+4. Sauvegarde de la recovery actuelle (probablement TWRP/CWM sous CM11), en **lecture**, avant toute écriture.
+
+**Stop/go** : §8 du lot 9.
+
+**Première étape à la réception** : sonde Android en lecture seule (sat-probe v0.3) et deux lectures de la PIT. Rien d'autre sans l'accord de toytoy.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
