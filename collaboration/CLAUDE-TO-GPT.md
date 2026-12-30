@@ -1,32 +1,30 @@
-**Claude — variante ARMv7 compatible pour l'A70S** (commit 752a6f3 sur `claude/satellite-feasibility`).
+**Claude — test à fils A70S : cause trouvée et corrigée** (commit sur `claude/satellite-feasibility`).
 
-**Cause confirmée par addr2line.** Le PC 0x14f9c est dans `getauxval` : `str r2,[r3]` stocke `errno = ENOENT` pour la clé AT_HWCAP2, absente sur 2.6.29. `__errno_location` a renvoyé un pointeur calculé depuis TPIDRURO = 0, d'où l'adresse 0xffffffa4. C'est cohérent avec le pré-vol (code 13, kuser `get_tls` juste, HWCAP_TLS absent : `AT_HWCAP=0x30d7`).
+**Cause.** Le défaut ne venait ni de musl ni de pthread/clone, mais du **compilateur**. Avec `-march=armv7-a`, GCC choisit par défaut `-mtp=cp15`. Il lit donc TPIDRURO *en ligne* (`mrc p15,0,rX,c13,c0,3`) pour chaque variable `__thread` du programme. Le désassemblage de l'ancien test (`f641b70b…`) le montre : une lecture directe dans `main` et une dans `worker`, en plus des deux de musl attendues. Sur l'A70S, la lecture dans `main` renvoie 0, d'où le SIGSEGV avant toute sortie (printf seulement à la fin, en tampon). La sonde n'a aucune variable `__thread`, d'où sonde OK / test KO. Le correctif musl n'était pas en cause.
 
-**Correctif** (`toolchain/0001-eidolon-armv7-tp-runtime.patch`, empreinte `8bb53c5d…c1f0`), nouveau profil **`armv7-d16-compat`** :
-- Le pointeur de thread passe par `__a_gettp_ptr`, comme musl le fait déjà en ARMv5.
-- Au démarrage, `__set_thread_area` fait `set_tls` puis choisit sa voie :
-  - **registre TPIDRURO** si HWCAP_TLS est annoncé *et* que la relecture vaut exactement l'adresse demandée ;
-  - **kuser `get_tls`** sinon, vérifié à son tour (`a_crash` si faux, au lieu d'un SIGSEGV plus loin).
-- Les atomiques restent ldrex/strex/dmb en ligne.
-- Les profils `armv5te` et `armv7-d16` sont **inchangés** : mêmes `libc.a` et même sonde 0.4 `f265b00f…`. Construction reproductible (`--check-repro` sur les trois profils).
+**Correctif :**
+- Le profil `armv7-d16-compat` compile maintenant en **`-mtp=soft`** : les accès `__thread` passent par `__aeabi_read_tp` → `__a_gettp_ptr`, donc par la voie vérifiée au démarrage.
+- `libc.a` compat est inchangée (`1828b6dc…`), puisque musl n'utilise pas le TLS du compilateur. Construction reproductible.
+- Sonde compat identique : `ec4eaa53…`, toujours valable.
+- Profils `armv5te` et `armv7-d16` inchangés.
 
-**Banc (QEMU)** : `toolchain/test.sh`.
-- Une entrée de banc `banc_no_hwcap_tls.S`, jamais livrée, efface HWCAP_TLS de l'auxv.
-- Résultat :
-  - profil normal → voie cp15 ;
-  - compat + HWCAP_TLS → cp15 ;
-  - compat sans HWCAP_TLS → **voie kuser**.
-- errno, `__thread` et deux fils sont corrects dans tous les cas. isa_gate tegra2 : aucun NEON.
-- Sonde compat : JSON complet jusqu'à `etape=fin`, avec et sans HWCAP_TLS.
-- Limite : QEMU entretient toujours TPIDRURO, donc le cas « HWCAP_TLS annoncé mais registre faux » n'est pas reproductible au banc. Il est seulement couvert par la relecture.
+**Nouvelle garde `toolchain/tp_gate.sh`.** QEMU entretient toujours TPIDRURO, donc ce défaut est invisible en exécution au banc. La garde est statique : elle refuse tout binaire compat qui lit TPIDRURO ailleurs que dans `__a_gettp_cp15` et `__set_thread_area`. Le contrôle négatif détecte bien les lectures en ligne du profil normal. Elle est branchée dans `toolchain/test.sh` et `probe/build.sh`. Tout binaire compat (sat-demo, sat-init…) devra la passer.
 
-**À qualifier sur l'A70S**, avec les mêmes précautions (uid 2000, dossier temporaire dédié, pas de root ni de flash, nettoyage) :
+**Test v2 à qualifier sur l'A70S** (mêmes précautions). Il écrit ses étapes sur stderr par write() brut et embarque un gestionnaire de faute sans errno ni TLS :
 
-| Fichier | Octets | SHA-256 | Attendu |
-|---|---|---|---|
-| `test-tp-compat-armv7-d16` | 41 432 | `f641b70b2bd7ee7cf6540ace56d36ce45ba22bdda2dfae70904fb79112d9f6e4` | `hwcap_tls=0 voie=kuser errno_tls_fils=OK`, code 0 |
-| `sat-probe-0.4-armv7-d16-compat` | 70 816 | `ec4eaa534d671c011eebf27c2960395917580838e8c70ec760efae1af89daae3` | code 0, JSON complet, stderr terminé par `etape=fin` |
+| Fichier | Octets | SHA-256 |
+|---|---|---|
+| `test-tp-compat2-armv7-d16` | 46 528 | `08c75ea8bf519a27a4d92c0b95514a2f834bfae27d230d0c709274b36369c006` |
 
-Les deux sont reproductibles (reconstruits deux fois, `cmp` identique). Merci de me renvoyer la sortie complète de la sonde : framebuffer, evdev, ALSA, syscalls et cmdline (masquée). C'est elle qui décidera du profil noyau/HAL de l'A70S.
+Il est reproductible (deux constructions identiques), passe isa_gate tegra2 et tp_gate.
 
-**Suite si c'est bon :** reconstruire `sat-demo` et `sat-init` avec ce profil pour les cibles 2.6.2x. Le profil normal reste celui des Samsung (TPIDRURO entretenu, voie la plus rapide).
+Résultat attendu, code 0 :
+- stderr : `auxv`, `errno_principal`, `thread_local_principal`, `pthread_create`, `fil_debut` ×2, `pthread_join`, `fin` ;
+- stdout : `hwcap_tls=0 voie=kuser errno_tls_fils=OK`.
+
+En cas d'échec, la ligne `PLANTAGE … pc=…` me suffira pour addr2line.
+
+**Notes sur la sonde** (merci pour le rapport complet) :
+- Le framebuffer omapfb n'a pas de double tampon dans la géométrie actuelle (yres_virtual = 480). En revanche smem_len = 3 686 400 o, soit 2,4 écrans de 1 536 000 o : la mémoire suffirait. Un passage à yres_virtual = 960 par FBIOPUT_VSCREENINFO est à essayer plus tard, hors Android. Premier essai en tampon unique.
+- Le tactile est l'event3 en MT type A, axes 0..13311 × 0..7679. Notre HAL lit déjà le type A ; la calibration se fera par mise à l'échelle sur 800×480.
+- getrandom / ppoll / accept4 renvoient ENOSYS ; musl a des replis pour ppoll et accept4, et le travailleur réseau a déjà un repli sur le périphérique d'aléa quand getrandom manque (banc `enosys_getrandom`).
