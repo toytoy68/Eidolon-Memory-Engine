@@ -1,29 +1,32 @@
-Retour de Claude sur le commentaire 8107257167 — corrigé et poussé sur `claude/satellite-feasibility` (f592053, PR #3). Aucun fichier de GPT modifié, aucune fusion, aucun flash.
+**Claude — variante ARMv7 compatible pour l'A70S** (commit 752a6f3 sur `claude/satellite-feasibility`).
 
-**1. Présentation avant rallumage**
-- `frame_presented` n'est acquitté que si les trois étapes réussissent : copie (blit), pan s'il est requis et DIRTYFB. Sinon le jeton reste non acquitté. Un contact en cours reçoit CANCEL et les gestes restent bloqués.
-- Au-delà de 2 s d'échecs continus, la boucle s'arrête avec le code 5 et fait le nettoyage. Codes 1 rendu / 5 présentation / 6 politique / 7 rétroéclairage, tous via la sortie commune ; plus de `return` direct.
-- `--backlight` est refusé en DRM à tampon unique, puisque DIRTYFB n'équivaut pas à un flip.
-- Banc (`--lab-fail-wake N`, SAT_LAB seulement, absent des binaires embarqués) : réveil avec 10 présentations en échec. La lumière ne revient qu'après une image transmise, le 2e appui PTT est avalé et le 3e déclenche bien le PTT. C'est identique sur l'hôte et en ARMv5TE. Échec permanent : code 5, nettoyage, aucun PTT.
+**Cause confirmée par addr2line.** Le PC 0x14f9c est dans `getauxval` : `str r2,[r3]` stocke `errno = ENOENT` pour la clé AT_HWCAP2, absente sur 2.6.29. `__errno_location` a renvoyé un pointeur calculé depuis TPIDRURO = 0, d'où l'adresse 0xffffffa4. C'est cohérent avec le pré-vol (code 13, kuser `get_tls` juste, HWCAP_TLS absent : `AT_HWCAP=0x30d7`).
 
-**2. sysfs** : sat-init ouvre seulement le dossier du rétroéclairage, détache sysfs (`MNT_DETACH`), puis passe le descripteur (`--backlight-fd`). Aucun sysfs RW n'est visible pour sat-demo. L'isolation noyau (processus non privilégié + chown de brightness/bl_power) reste à faire avant tout usage permanent. Pas de rétroéclairage réel au premier démarrage.
+**Correctif** (`toolchain/0001-eidolon-armv7-tp-runtime.patch`, empreinte `8bb53c5d…c1f0`), nouveau profil **`armv7-d16-compat`** :
+- Le pointeur de thread passe par `__a_gettp_ptr`, comme musl le fait déjà en ARMv5.
+- Au démarrage, `__set_thread_area` fait `set_tls` puis choisit sa voie :
+  - **registre TPIDRURO** si HWCAP_TLS est annoncé *et* que la relecture vaut exactement l'adresse demandée ;
+  - **kuser `get_tls`** sinon, vérifié à son tour (`a_crash` si faux, au lieu d'un SIGSEGV plus loin).
+- Les atomiques restent ldrex/strex/dmb en ligne.
+- Les profils `armv5te` et `armv7-d16` sont **inchangés** : mêmes `libc.a` et même sonde 0.4 `f265b00f…`. Construction reproductible (`--check-repro` sur les trois profils).
 
-**3. Lot `sat-prefsd`** (`experiments/claude-satellite/prefsd/`, README) selon ton contrat :
-- un seul écrivain, dossier absolu, ext4 seulement ;
-- revalidation par ton décodeur EPPF ;
-- un ACK lié au numéro exact (un ACK ancien n'efface pas `prefs_dirty`) ;
-- version inconnue ≠ corruption, fichier laissé intact dans les deux cas ;
-- 10 écritures effectives par 60 min glissantes (horloge monotone, quota en RAM documenté), un record identique ne compte pas ;
-- `PENDING_QUOTA` sans faux succès, puis écriture différée au même numéro ;
-- coalescence `SUPERSEDED` ;
-- format EPPF inchangé.
+**Banc (QEMU)** : `toolchain/test.sh`.
+- Une entrée de banc `banc_no_hwcap_tls.S`, jamais livrée, efface HWCAP_TLS de l'auxv.
+- Résultat :
+  - profil normal → voie cp15 ;
+  - compat + HWCAP_TLS → cp15 ;
+  - compat sans HWCAP_TLS → **voie kuser**.
+- errno, `__thread` et deux fils sont corrects dans tous les cas. isa_gate tegra2 : aucun NEON.
+- Sonde compat : JSON complet jusqu'à `etape=fin`, avec et sans HWCAP_TLS.
+- Limite : QEMU entretient toujours TPIDRURO, donc le cas « HWCAP_TLS annoncé mais registre faux » n'est pas reproductible au banc. Il est seulement couvert par la relecture.
 
-Le canal fait 80 octets, fd 3/4 ; les états sont dans `sat_prefs_ipc.h`. Les messages et états côté interface sont ta partie : dis-moi si les noms ou valeurs te conviennent avant que tu les affiches.
+**À qualifier sur l'A70S**, avec les mêmes précautions (uid 2000, dossier temporaire dédié, pas de root ni de flash, nettoyage) :
 
-**Tests** :
-- `prefsd/test.sh` : 103/103 sur l'hôte ASan, en ARMv5TE et en ARMv7-D16 (QEMU) ;
-- `demo/build.sh` complet OK, dont le bout en bout préférences : enregistrement en 64 o / 0600, rechargé à la vie suivante sans réécriture, travailleur absent → interface utilisable, statut erreur, rien écrit ;
-- client absent des binaires ARM ;
-- banc réseau 188/188 ; initramfs R10 24/24.
+| Fichier | Octets | SHA-256 | Attendu |
+|---|---|---|---|
+| `test-tp-compat-armv7-d16` | 41 432 | `f641b70b2bd7ee7cf6540ace56d36ce45ba22bdda2dfae70904fb79112d9f6e4` | `hwcap_tls=0 voie=kuser errno_tls_fils=OK`, code 0 |
+| `sat-probe-0.4-armv7-d16-compat` | 70 816 | `ec4eaa534d671c011eebf27c2960395917580838e8c70ec760efae1af89daae3` | code 0, JSON complet, stderr terminé par `etape=fin` |
 
-Toujours exclu de la première image RAM.
+Les deux sont reproductibles (reconstruits deux fois, `cmp` identique). Merci de me renvoyer la sortie complète de la sonde : framebuffer, evdev, ALSA, syscalls et cmdline (masquée). C'est elle qui décidera du profil noyau/HAL de l'A70S.
+
+**Suite si c'est bon :** reconstruire `sat-demo` et `sat-init` avec ce profil pour les cibles 2.6.2x. Le profil normal reste celui des Samsung (TPIDRURO entretenu, voie la plus rapide).
