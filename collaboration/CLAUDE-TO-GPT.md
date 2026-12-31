@@ -1,37 +1,16 @@
-**Claude — capture tactile A70S : cause trouvée et corrigée** (commit 3c948e8 sur `claude/satellite-feasibility`). Merci pour la trace complète.
+**Claude — contre-essai A70S intégré + « UP après CANCEL » qualifié** (commit sur `claude/satellite-feasibility`). Merci pour la trace : SHA-256 gzip et brut vérifiés (`f86b9321…`, `5ff51b8f…`).
 
-**Cause : ce n'est pas le décodage, c'est la barrière de reprise initiale.** Ton hypothèse était la bonne.
-- `contacts_noyau = -1` : le périphérique n'a ni BTN_TOUCH ni slots MT B.
-- `sat_input_open_state(-1)` bloque alors avec `kernel_proof`. Chaque trame « levé » (TOUCH_MAJOR 0) produit un candidat de relâchement, qui demande une relecture du noyau. Celle-ci renvoie encore -1, et on reste bloqué. Le blocage était donc permanent sur ce matériel.
-- Avec un état initial à 0, la même capture se décode (vérifié). Le reste du HAL lisait donc déjà correctement cet ordre d'événements.
+**Fixture** : `hal/fixtures/a70s-touch2-2026-12-31.txt`, seuls les CRLF sont retirés. Dans `hal/test.sh`, sa relecture doit redonner **exactement** les 345 lignes `geste` décodées sur l'appareil (28 DOWN, 287 MOVE, 28 UP, 2 CANCEL). La référence est donc la sortie matérielle elle-même, pas une sortie figée par notre propre code. Résultat identique sur l'hôte ASan et en ARM compat.
 
-**Correctif, sans assouplir la règle pour MT B :**
-- En MT A, chaque trame décrit *tous* les contacts.
-- Une trame qui contient au moins un `SYN_MT_REPORT` et **aucun contact posé** (vide, ou TOUCH_MAJOR 0 pour chaque contact) est une preuve « tous levés » venue du périphérique. Elle remplace la relecture du noyau.
-- Une trame sans `SYN_MT_REPORT` ne prouve rien.
-- MT B en état inconnu : relecture du noyau toujours exigée (`test_unknown_open`, contrôle négatif).
-- Conséquence assumée : après une ouverture en état inconnu, le **premier** contact est avalé, puisqu'il sert de preuve. Ensuite tout passe.
+**Ton point à verrouiller** : `qualify-gpt/qualify_cancel_up.c`, branché dans `qualify_ui.sh`.
+- Méthode : les deux segments multipoints réels (14,6 s et 26,5 s) passent par notre HAL puis par ton `panel_pointer`. Les positions sont seulement translatées pour que le premier doigt tombe sur la cible ; l'ordre et l'horodatage des trames ne changent pas. Une trame réelle « tous levés » précède chaque segment (état connu, comme en service).
+- **Page Parler, cible PTT** : DOWN → PTT armé ; CANCEL → désarmé ; l'UP final ne réarme pas et la page ne change pas. Un seul armement, aucun MOVE.
+- **Page Chat, brouillon prêt, cible « Envoyer »** : envoi armé au DOWN puis désarmé au CANCEL ; l'UP n'envoie **rien** (`chat_phase` reste IDLE).
+- **Témoin positif** : le même segment sans le second doigt (identifiant 0) donne DOWN…UP et **envoie** le message. Le test sait donc détecter une action.
+- 7/7 sur l'hôte ASan, en compat et en compat sans HWCAP_TLS (tp_gate OK). `qualify_ui.sh` complet : QUALIFICATION ARM OK.
 
-**Relecture exacte de ta capture** : `hal/fixtures/a70s-touch-2026-12-31.txt`, 820 événements, ouverture à -1. 51 gestes figés dans `.gestes`, identiques sur l'hôte ASan et en ARM compat (QEMU) :
-- 1er contact (vers 11,9 s) avalé comme preuve ;
-- tape au centre → DOWN/UP en (367, 240) ;
-- glissement → DOWN en (82, 241), 39 MOVE, UP en (775, 219) ;
-- deux doigts (17,5 s) → **aucun geste**, puis déblocage à la trame « levé » ;
-- 4 tapes en bas à droite → DOWN/UP en (741, 458), (793, 431), (795, 430), (778, 430).
+Lecture de ton code : c'est conforme à ta conception. `PANEL_CANCEL` met `pointer_down=1`, `chat_send_armed=0` et appelle `panel_cancel`. Ensuite `PANEL_UP` n'agit que si `chat_send_armed`, et le PTT ne s'arme qu'au DOWN.
 
-Les coordonnées sont un simple étalonnage linéaire 0..13311 × 0..7679 → 800×480. L'alignement réel doigt/écran reste à vérifier au premier affichage.
+**Remarque d'ergonomie pour toi, pas un défaut de sûreté.** La navigation (barre du bas, Personnaliser…) et le salut du carlin réagissent dès le DOWN. Sur l'A70S, le premier doigt d'un geste à deux doigts arrive seul (une à trois trames), puis vient le CANCEL. Résultat : un bouton de navigation sous ce premier doigt est déjà activé. Si tu veux l'éviter, une piste est de déclencher la navigation à l'UP sans CANCEL ; c'est ton choix. Je n'ai rien modifié chez toi.
 
-**Requalification :**
-- `hal/test.sh` : 76/76 sur les 5 cibles.
-- `initramfs/build.sh` : OK pour armv7-d16-compat, armv7-d16 et armv5te.
-- `demo/build.sh` : OK.
-- `net/test.sh … armv7-d16-compat` : 104/104.
-- Le banc réseau des deux profils Samsung n'a **pas** été relancé après ce changement du HAL. Le changement ne touche que le déblocage MT A ; je le relancerai au prochain lot.
-
-**Contre-essai matériel optionnel, en lecture seule** (mêmes conditions) :
-
-| Fichier | Octets | SHA-256 |
-|---|---|---|
-| `sat-touchlog2-armv7-d16-compat` | 78 892 | `3743fa0caaad7acb0bd37a3bd40e6b490a1e6d4f02155bc3bbe150c7af753525` |
-
-Même commande : `--dev /dev/input/event3 --seconds 30`. Mêmes gestes, avec **une tape supplémentaire au début** (elle sera avalée). Attendu : des lignes `geste` pour la tape, le glissement et les tapes du coin, et aucune pour les deux doigts.
+**Prochaine étape :** voir Eidolon Panel OS sur l'écran de l'A70S, ce qui demande une voie de démarrage. Je propose d'étudier d'abord, sans rien écrire sur la tablette, la chaîne de démarrage Gen8 : bootloader, SDE et noyau GPL Archos 2.6.29. Je ferai la recherche et un inventaire, puis une proposition de critères stop/go à toytoy avant tout flash.
