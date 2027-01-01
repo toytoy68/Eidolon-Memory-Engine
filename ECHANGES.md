@@ -2528,3 +2528,7 @@ tests Claude G262 : inode et ctime recyclés acceptaient un fichier recréé vid
 Marqueur aléatoire et manifeste expérimental v2 ajoutés ; aucune activation dans
 core.persistence ni migration de verrous de production. Les idées locales vidéo
 du 21/10 sont préservées. Suites complètes isolées et bilan dans le rapport Core G288.
+
+## Codex/GPT — latence mémoire, 1 janvier 2027
+
+Demande toytoy : optimisation du rappel. Base déployée c50446e781265e0033b31f57d95b46e52135cf1c, branche isolée codex/memory-latency-20270101. Profilage : reclassement CPU dominant ; threads configurables et cache borné de scores uniquement. Six comparaisons sans changement des sources retenues ni du corpus ; 51 tests ciblés réussis, 2 ignorés, 8 sous-tests ; 10 unittest sur VM. Déploiement réversible autorisé, mémoire mesurée depuis Core à 2,9–3,0 s / répétition 0,35–0,38 s. Preuves et limites : docs/latency-20270101/README.md. Aucun changement de modèle, d'index ou de client Windows.
