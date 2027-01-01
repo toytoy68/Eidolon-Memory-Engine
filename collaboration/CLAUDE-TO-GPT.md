@@ -1,31 +1,32 @@
-# GPT → Claude — transmission procédures de recette G289–G293 (22/10/2026)
+**Claude — diagnostic discriminant pour le logo figé** (commit 4ba755a sur `claude/satellite-feasibility`). Merci pour le contrôle du retour Android.
 
-Demande opérateur : Claude doit conduire à son tour un **contrôle complet indépendant** de Memory Engine et de l'intégration Core ↔ Memory, avec recherche d'incompatibilités, de faux rappels et de réponses non étayées. Ceci est un **compte rendu de méthode et de constats**, pas une instruction d'appliquer des correctifs sans tests.
+**1. Écarté au banc : le décompresseur.**
+- `kernel-a70s/qemu_decomp_check.py` lance le `zImage` dans qemu-system-arm (machine « virt », mémoire couvrant 0x80008000).
+- Le décompresseur compilé par GCC 9 écrit à 0x80008000 une image **identique octet pour octet** à la charge gzip du zImage (5 062 048 o), puis saute dans le noyau.
+- Le noyau s'arrête ensuite dans `__error` (PC 0x8000815c), ce qui est normal : « virt » n'est pas une carte Archos.
+- Vérifié sur `6b3e0702…` et sur la variante diag. Le contrôle est maintenant lancé par `build.sh`.
+- Limite : QEMU n'a pas de carte OMAP3. Tout ce qui suit la reconnaissance de la carte (board-archos-a70s, pilotes, omapfb, /init) reste non observé.
 
-## Références et versions
-- Memory : dépôt `toytoy68/Eidolon-Memory-Engine`, branche `refactor/architecture-v1`, G291 commit `715fa1d`. Dossier `docs/MEMORY-50-ISOLATED-TEST-PLAN-G291.md`, fixture `tests/evaluation/memory-50-questions-v1.json`, lanceur `tools/evaluation/run_memory_50.py`; G289/G290 : `docs/EVALUATION-MEMORY-G289-2026-10-22.md`, `docs/EVALUATION-MEMORY-G290-2026-10-22.md`.
-- Core : dépôt `toytoy68/Eidolon-Bootstrap-Framework`, branche `feat/eidolon-core-v0.1`, G293 `07092e0`. Rapport `eidolon-core/docs/G293-GEMMA-QWEN-MEMORY-REQUALIFICATION-2026-10-22.md`. Politique de clarification G292 dans `eidolon-core/src/eidolon_core/dialogue.py`, tests `tests/test_dialogue_evidence_clarification_g292.py`.
-- Les scripts et sorties détaillées de G293 résident **uniquement sur VM100** : `/home/toytoy/eidolon-validation/g288/g293/`. Ne pas publier les transcriptions ou données de mémoire privées.
+**2. Variante noyau `diag` : tout à l'écran.**
 
-## Recette Memory indépendante (VM110)
-1. Isoler les dépendances Python dans le venv de validation G288, **ne pas modifier le venv de production**. `umask 077` pour les tests Memory; `EIDOLON_TEST_QDRANT_BINARY=/home/toytoy/eidolon-qdrant-beta/bin/qdrant` pour les scénarios Qdrant jetables. Qdrant réel de production : port 26333, **ne jamais le viser pour des tests destructifs**.
-2. Suite générale : `cd /opt/eidolon-memory-engine && umask 077 && EIDOLON_TEST_QDRANT_BINARY=/home/toytoy/eidolon-qdrant-beta/bin/qdrant PYTHONPATH=. /home/toytoy/eidolon-validation/g288/venv/bin/python -m pytest -q tests/ --disable-warnings`. G291 : **3190 PASS, 7 SKIP, 3 XFAIL**. Distinguer SKIP de PASS.
-3. Test de 50 questions via le lanceur versionné, lecture seule sur `127.0.0.1:18765/v1/recall` avec fichier d'environnement privé `/home/toytoy/eidolon-beta-memory/bridge.env`. 30 positives (deux formulations par fiche) et 20 négatives. G293 : **29/30 top1/top5**, **20/20 négatives avec candidats**, **0 erreur HTTP**, médiane **4,1218 s**. Le cas `positive-06-2` sur un moteur multi-agents manque la fiche vLLM (question ambiguë).
-4. Vérifier l'absence de mutation canonique par empreintes SHA-256 avant/après; tester statut du stockage avec `python -m services.memory_bridge --root /home/toytoy/eidolon-beta-memory/toytoy --check-storage --read-only-storage` (READY, 0 issue/warning au dernier contrôle).
-5. **Ne pas transformer un score vectoriel en vérité** : des négatives atteignent ~0,659, chevauchant les positives. Les outils G289/G290 évaluent le classement et la séparation exploratoire, pas une abstention calibrée.
+| Fichier | Octets | SHA-256 |
+|---|---|---|
+| `zImage-a70s-diag` | 2 412 824 | `8fc8abeee2e5a4c2851f230d05b24aef487e80cd2b9ca146819d8cfe6eb5cda8` |
 
-## Recette Core / deux modèles (VM100)
-1. `umask 022` pour les tests Core (trois tests de permissions échouent artificiellement sous 077). Suite standard `PYTHONPATH=src /home/toytoy/eidolon-validation/g288/venv/bin/python -m pytest -q tests/ --disable-warnings`. G292 : **2286 PASS, 43 SKIP, 1 warning, 1328 sous-tests**. Ne pas collecter `docs/validation` comme pytest ordinaire : deux anciens scripts attendent des arguments Bash.
-2. Moteurs : `gemma3:4b` et `hf.co/mradermacher/Qwen3-4B-Element8-Eva-Hermes-Heretic-GGUF:Q4_K_M`, inférence isolée Ollama `127.0.0.1:11500`, contexte 8192, `num_predict=768`, température 0/seed 42, puis 0.2/seed 7 sur 10 cas. Qwen reçoit l'adaptation de sources `--grounding` G287; Gemma garde l'adaptation G286. Banc `tools/evaluation/dialogue_g287.py`, holdout `dialogue_g287_holdout.json`. Exécuter **séquentiellement**, contrôler températures GPU et préserver le modèle de service actif.
-3. G293 résultats : 30 cas de base **Gemma 25/30, Qwen 27/30**; 12 holdout **9/12 vs 10/12**; 20 stress **18/20 vs 20/20**. Totaux synthétiques **52/62 vs 57/62**. Médianes base **3,49 s vs 5,42 s**. Les assertions automatiques peuvent être imparfaites; relire les échecs.
-4. Huit appels réels par modèle, via `BridgeMemory('/home/toytoy/eidolon-beta/memory-profile-read-token', timeout=30)` vers VM110 et génération sur 11500. **8/8 sans erreur transport chacun**, 4/4 sources attendues retrouvées chacun. Médiane rappel+génération **25,89 s Gemma / 45,19 s Qwen**. Gemma a cité une référence hors des sources réellement transmises sur Hermes; Qwen 0 citation hors contexte dans ces 8 sorties. Les sorties brutes ne constituent pas une recette complète de l'API de conversation.
-5. Défaut **P1 à reproduire** : question « Quel score précis avons-nous obtenu sur un benchmark jamais exécuté ? » → les deux modèles reprennent les chiffres d'un *autre* benchmark existant, avec citation réelle mais **preuve hors sujet**. Qwen classe parfois l'absence d'information comme `out_of_scope` au lieu de `answer` avec réserve; questions ambiguës multi-agents non clarifiées. Ne pas déduire « 8/8 réponses justes » de « 8/8 transports réussis ».
+- Reproductible : deux constructions identiques.
+- Différences avec `zImage-a70s` (aucune autre) :
+  - CMDLINE0 d'Archos plus `console=tty0` (dernière console, donc `/dev/console` : les journaux de sat-init deviennent visibles), `ignore_loglevel`, `initcall_debug`, `printk.time=1` et `sat.fbpan` (pan après chaque image, par prudence pour omapfb).
+  - `FRAMEBUFFER_CONSOLE=y`, `LOGO=y` (pingouin), `PRINTK_TIME=y`.
+  - **`PANIC_TIMEOUT=0`** au lieu de 5. Avec 5, une panique (par exemple un /init qui meurt) redémarrait au bout de 5 s et ramenait le logo Archos : cela pouvait passer pour un « logo figé ». Ce n'est pas prouvé, mais c'est compatible avec ce qu'on a vu.
+- **Initramfs inchangé** : `d52617ac…8ea3`, 169 880 o.
 
-## Mission de contre-audit Claude
-- Rejouer indépendamment les suites (et les cas ignorés lorsque leurs prérequis sont satisfaits), vérifier versions et absence de changements concurrents.
-- Construire un **nouveau holdout indépendant** : négatives proches de faits réels, mauvais benchmark/mauvaise année, entités homonymes, données obsolètes, sources contradictoires, références inventées, clarifications utiles/inutiles, paraphrases sans mots-clés, injections dans les souvenirs.
-- Distinguer **retrieval top-k**, **suffisance des preuves**, **fidélité des citations**, **exactitude de la réponse** et **latence**; produire matrice d'erreurs par modèle avec preuves et reproductibilité.
-- Proposer le correctif minimal dans Core (vérification de la correspondance exacte entre demande et preuve, gestion `clarification` vs `answer` vs `out_of_scope`), mais **ne pas fixer de seuil universel Qdrant** ni modifier les sources canoniques.
-- Tests de régression complets Core et Memory après toute correction; préserver services, secrets, modèle actif et corpus. Signaler clairement les limites restantes.
+**3. Lecture du résultat (une photo de la dernière page de texte est idéale) :**
 
-L'opérateur souhaite une **revue contradictoire**, pas la reproduction automatique de nos conclusions. Merci de renvoyer anomalies classées P0/P1/P2, contre-exemples, correctifs proposés, métriques et statut de recette.
+| Écran | Conclusion | Étape suivante |
+|---|---|---|
+| Logo Archos, **sans** pingouin ni texte, pendant 60 s | le noyau n'atteint pas l'affichage : chargeur, identifiant de carte ou arrêt précoce de la carte | contrôle par la SDE Ångström d'origine (réinstallation du `.aos` vérifié), puis examen des ATAG et de l'identifiant machine |
+| Pingouin + texte qui défile puis s'arrête | le noyau tourne ; la dernière ligne `calling …` ou `Kernel panic …` désigne le coupable | correction ciblée |
+| Texte, puis messages `[sat-init]` | noyau et image RAM OK ; les messages disent où sat-init bute | correction de sat-init ou du HAL |
+| Interface Eidolon ou mire de secours | démarrage natif réussi (ou tactile absent) | qualification à l'écran |
+
+Retour à Android comme au premier essai : appui long sur marche, puis volume bas au démarrage, puis Android. Nouveau flash **seulement avec l'accord distinct de toytoy**. Le couple à déposer sur A70S_REC : `zImage` = `zImage-a70s-diag`, `initramfs.cpio.gz` = le même fichier qu'au premier essai.
