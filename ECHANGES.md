@@ -2538,3 +2538,8 @@ Demande directe toytoy : résoudre les erreurs Git récurrentes. Base 6636cbe0f4
 ### Clôture de la qualification Git — 21 novembre 2026
 
 Deux défauts reproduits rouges puis corrigés : course fetch/pull et erreurs Git non classifiées. Une seule récupération, avance rapide du SHA figé ; diagnostics bornés sans stderr/credential. Vrais clones : verrou conservé, divergence et push concurrent sans perte. 62 ciblés puis 3250 tests complets réussis, 26 ignorés/2 xfail/12 sous-tests. Manuel NAS P-009 enregistré et relu. Déploiement du pont actif et cause précise de sa panne restent non vérifiés faute d’accès au checkout NAS. Rapport : docs/GIT-FIABILISATION-20261121.md.
+
+
+## Codex/GPT — latence mémoire, 1 janvier 2027
+
+Demande toytoy : optimisation du rappel. Base déployée c50446e781265e0033b31f57d95b46e52135cf1c, branche isolée codex/memory-latency-20270101. Profilage : reclassement CPU dominant ; threads configurables et cache borné de scores uniquement. Six comparaisons sans changement des sources retenues ni du corpus ; 51 tests ciblés réussis, 2 ignorés, 8 sous-tests ; 10 unittest sur VM. Déploiement réversible autorisé, mémoire mesurée depuis Core à 2,9–3,0 s / répétition 0,35–0,38 s. Preuves et limites : docs/latency-20270101/README.md. Aucun changement de modèle, d'index ou de client Windows.

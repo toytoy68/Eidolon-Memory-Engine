@@ -322,6 +322,10 @@ def main():
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--port", type=int)
     parser.add_argument("--reranker-cache", type=Path, help="Optional offline CPU reranker cache")
+    parser.add_argument("--reranker-threads", type=int, default=2,
+                        help="CPU inference threads, 1..32; benchmark on the target host")
+    parser.add_argument("--reranker-score-cache", type=int, default=512,
+                        help="Process-local query/excerpt scores, 0..4096; never caches recalled sources")
     parser.add_argument("--index-config", type=Path, help="Optional pinned local Qdrant/Ollama runtime JSON")
     parser.add_argument("--read-only-storage", action="store_true",
                         help="Linux local storage: require existing directories and lock files; never provision them")
@@ -330,6 +334,8 @@ def main():
     parser.add_argument("--check-storage", action="store_true",
                         help="Print a read-only canonical storage diagnostic as JSON and exit; no token/model/network")
     args = parser.parse_args()
+    if not 1 <= args.reranker_threads <= 32 or not 0 <= args.reranker_score_cache <= 4096:
+        parser.error("invalid reranker thread or score cache budget")
     if args.remember_profile is not None and args.profile_id != args.remember_profile:
         parser.error("remember-profile must equal the explicit profile-id")
     if args.check_storage and args.profile_id is not None:
@@ -376,14 +382,13 @@ def main():
     if args.reranker_cache is not None:
         from core.retrieval.reranked import RerankedRecall
         from sentence_transformers import CrossEncoder
+        from core.retrieval.scorer import CachedCrossEncoderScorer
         import torch
-        torch.set_num_threads(2)
+        torch.set_num_threads(args.reranker_threads)
         encoder = CrossEncoder("cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
             device="cpu", cache_folder=str(args.reranker_cache),
             max_length=512, local_files_only=True)
-        def score(query, texts):
-            return encoder.predict([(query, text) for text in texts],
-                batch_size=8, show_progress_bar=False).tolist() if texts else []
+        score = CachedCrossEncoderScorer(encoder, cache_entries=args.reranker_score_cache)
         recall = RerankedRecall(recall, score)
     remember, write_token = None, None
     if args.remember_profile is not None:
